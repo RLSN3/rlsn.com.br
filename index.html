@@ -55,22 +55,20 @@ RvL5fDbA2yv4tSmlcOLECVMIkaOUOqXE0T60oaFBAoCQUj78pexlQMssB2NMMsaAUlryAQBlSXOpjmFn
 683HHnuMMca4P5GJAvxv6wPOOfWv0T8fg3MuhRCgjgF1yaX6d3/ykPD/j/Cveft5CQDSf0pIf7KRVNccWJpOPUmEEEAphWvXrtFt27bV5PN5QyepUej7oKRTy5cAwP3qq6+S69evDwNAVZlvr2iSyWT2yy+/5K7rGqUuvq0kUOgCIYRAOp3m27dvT65fv75aSkk556Ba7rtRaaKoL2dPT0/F3VsQoNAFQCmVnHOYOHFi+t1333VUWHGrAvPQQvUBStnzr5LBtF0BUEopIQQWLlzoMcYs/1y5bwu5A0OviRlkhBAyl8vlpZRy6dKlUkrJdHxU6wIKfRdUXEwpNffu3StyuZyoq6urIoRo+7jWART6PlBKSV1dXajc94EUBgpdAGox6f0yGkj5QaEL
 ADuAQwf8pBCt0LKF5pwTtZcb8m/UELiuvxstha6pqfEYYwKzEf8f9TupqakJtDhppaCV0P6+bcbWrVvl+PHjb+TzeezE3QF/i17wPK9mwBwVLSCO4+jzbnwymUy5b2FIEAqFtPvCa9VCK6LRaLlvYUigYxytpdA6flBIYWDaDtEKFBrRChQa0QoUGtEKFBrRChQa0QoUGtEKFBrRChQa0QoUGtEKFBrRChQa0QoUGtEKFBrRChQa0QoUGtEKFBrRChQa0QoUGtEKFBrRChQa0QoUGtEKFBrRChQa0QoUGtEKFBrRChQa0QoUGtEKFBrRChQa0Yr/A04+DUPabFc8AAAAAElFTkSuQmCC">
 
-<!-- ===== Open Graph (Facebook, WhatsApp, LinkedIn) =====
-     IMPORTANTE: og:image e twitter:image PRECISAM de uma URL real hospedada —
-     redes sociais não conseguem ler imagens em base64 embutidas no HTML.
-     Baixe og-image.png (fornecido junto com este código), suba na Biblioteca
-     de Mídia do WordPress e troque a URL abaixo. -->
+<!-- ===== Open Graph (Facebook, WhatsApp, LinkedIn) ===== -->
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="RLSN">
 <meta property="og:title" content="Marketing e Design para Clínicas e Profissionais da Saúde | RLSN">
 <meta property="og:description" content="Social media, identidade visual e criação de sites para clínicas e profissionais da saúde. Atendimento em Ipu e online para todo o Brasil.">
 <meta property="og:url" content="https://rlsn.com.br/">
+<meta property="og:image" content="https://rlsn.com.br/assets/railson-capa.webp">
 
 <!-- ===== Twitter / X Card ===== -->
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Marketing e Design para Clínicas e Profissionais da Saúde | RLSN">
 <meta name="twitter:description" content="Social media, identidade visual e criação de sites para clínicas e profissionais da saúde.">
+<meta name="twitter:image" content="https://rlsn.com.br/assets/railson-capa.webp">
 
 <!-- Fonte Nomixa (Regular 400, SemiBold 600, Bold 700) embutida em base64 e reduzida aos caracteres usados: sem nenhuma requisição externa de fonte. -->
 <style>
@@ -479,6 +477,170 @@ background:radial-gradient(circle, rgba(255,255,255,0.10), transparent 70%);
   }
 }
 </script>
+<style id="rlsn-hero-update">
+#rlsn-inicio .rlsn-hero-grid{
+  display:grid;
+  grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);
+  align-items:center;
+  gap:clamp(34px,5vw,76px);
+  width:100%;
+  max-width:1300px;
+  text-align:left;
+}
+#rlsn-inicio .rlsn-hero-copy{min-width:0;text-align:left}
+#rlsn-inicio h1{font-size:clamp(40px,4.25vw,62px);line-height:1.16}
+#rlsn-inicio .rlsn-hero-copy .rlsn-lede{
+  max-width:58ch;
+  margin:22px 0 20px;
+}
+#rlsn-inicio .rlsn-hero-meta{
+  max-width:58ch;
+  margin:0 0 18px;
+  color:rgba(255,255,255,.76);
+  font-size:13px;
+  line-height:1.65;
+}
+#rlsn-inicio .rlsn-hero-meta a{
+  color:#d8c7a0;
+  text-decoration:underline;
+  text-underline-offset:4px;
+}
+#rlsn-inicio .rlsn-hero-photo{
+  position:relative;
+  width:100%;
+  min-width:0;
+  min-height:360px;
+  max-height:min(68svh,640px);
+  aspect-ratio:1.12/1;
+  margin:0;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:28px;
+  background:#d9dce3;
+  box-shadow:0 28px 80px rgba(0,0,0,.3),0 0 50px rgba(69,122,251,.12);
+}
+#rlsn-inicio .rlsn-hero-photo img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:50% 34%;
+}
+#rlsn-inicio .rlsn-hero-photo::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:linear-gradient(90deg,rgba(9,9,9,.11),transparent 35%),linear-gradient(0deg,rgba(9,9,9,.13),transparent 30%);
+}
+#rlsn-inicio .rlsn-quote-cta{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  width:min(100%,620px);
+  min-height:82px;
+  margin-top:24px;
+  padding:14px 16px;
+  border:1px solid rgba(255,255,255,.2);
+  border-radius:20px;
+  background:linear-gradient(105deg,#752cff 0%,#641ce9 54%,#4c11cc 100%);
+  box-shadow:0 12px 38px rgba(86,30,220,.34),inset 0 1px 0 rgba(255,255,255,.18);
+  color:#fff;
+  text-decoration:none;
+  transition:transform .25s ease,box-shadow .25s ease,filter .25s ease;
+}
+#rlsn-inicio .rlsn-quote-cta:hover{
+  transform:translateY(-2px);
+  box-shadow:0 16px 44px rgba(86,30,220,.46),inset 0 1px 0 rgba(255,255,255,.22);
+  filter:brightness(1.06);
+}
+#rlsn-inicio .rlsn-quote-cta:focus-visible{
+  outline:2px solid #fff;
+  outline-offset:4px;
+}
+#rlsn-inicio .rlsn-quote-icon,
+#rlsn-inicio .rlsn-quote-arrow{
+  display:grid;
+  place-items:center;
+  flex:0 0 auto;
+  color:#fff;
+}
+#rlsn-inicio .rlsn-quote-icon{
+  width:50px;
+  height:50px;
+  border-radius:14px;
+  background:rgba(255,255,255,.2);
+}
+#rlsn-inicio .rlsn-quote-icon svg{width:26px;height:26px}
+#rlsn-inicio .rlsn-quote-copy{
+  display:flex;
+  flex:1;
+  min-width:0;
+  flex-direction:column;
+  gap:3px;
+  text-align:left;
+}
+#rlsn-inicio .rlsn-quote-copy strong{
+  font-size:16px;
+  line-height:1.25;
+  font-weight:600;
+}
+#rlsn-inicio .rlsn-quote-copy small{
+  color:rgba(255,255,255,.86);
+  font-size:12px;
+  line-height:1.35;
+}
+#rlsn-inicio .rlsn-quote-arrow{
+  width:36px;
+  height:36px;
+  border-radius:12px;
+  background:rgba(255,255,255,.2);
+}
+#rlsn-inicio .rlsn-quote-arrow svg{width:17px;height:17px}
+@media(max-width:900px){
+  #rlsn-inicio{padding:104px 24px 50px}
+  #rlsn-inicio .rlsn-hero-grid{
+    grid-template-columns:minmax(0,1fr);
+    gap:22px;
+    max-width:720px;
+    text-align:center;
+  }
+  #rlsn-inicio .rlsn-hero-copy{text-align:center}
+  #rlsn-inicio h1{font-size:clamp(34px,6.2vw,54px);line-height:1.17}
+  #rlsn-inicio .rlsn-hero-copy .rlsn-lede{margin:18px auto 18px}
+  #rlsn-inicio .rlsn-hero-meta{margin:0 auto 16px}
+  #rlsn-inicio .rlsn-hero-photo{
+    width:100%;
+    max-width:560px;
+    min-height:0;
+    max-height:min(40svh,330px);
+    aspect-ratio:16/9;
+    justify-self:center;
+    border-radius:24px;
+  }
+  #rlsn-inicio .rlsn-quote-cta{width:min(100%,560px);margin:20px auto 0}
+}
+@media(max-width:480px){
+  #rlsn-inicio{padding:96px 18px 42px}
+  #rlsn-inicio .rlsn-hero-grid{gap:18px}
+  #rlsn-inicio h1{font-size:clamp(33px,8.5vw,42px)}
+  #rlsn-inicio .rlsn-hero-meta{font-size:12px;margin-bottom:14px}
+  #rlsn-inicio .rlsn-quote-cta{gap:12px;min-height:76px;padding:12px;border-radius:17px}
+  #rlsn-inicio .rlsn-quote-icon{width:44px;height:44px;border-radius:12px}
+  #rlsn-inicio .rlsn-quote-arrow{width:34px;height:34px;border-radius:10px}
+  #rlsn-inicio .rlsn-quote-copy strong{font-size:14px}
+  #rlsn-inicio .rlsn-quote-copy small{font-size:11px}
+  #rlsn-inicio .rlsn-hero-photo{border-radius:20px}
+}
+@media(max-width:900px) and (max-height:740px){
+  #rlsn-inicio{padding-top:84px;padding-bottom:34px}
+  #rlsn-inicio h1{font-size:clamp(30px,7vw,38px)}
+  #rlsn-inicio .rlsn-hero-photo{max-height:155px;aspect-ratio:1.9}
+}
+@media(prefers-reduced-motion:reduce){
+  #rlsn-inicio .rlsn-quote-cta{transition:none}
+}
+</style>
 </head>
 <body class="rlsn-loading">
 <div class="rlsn-page">
@@ -529,20 +691,22 @@ background:radial-gradient(circle, rgba(255,255,255,0.10), transparent 70%);
   <div class="rlsn-aurora" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="rlsn-spot" aria-hidden="true"></div>
   <div class="rlsn-hero-grid">
-    <div>
+    <div class="rlsn-hero-copy">
       <h1>
         <span class="rlsn-line"><span><em class="rlsn-grad">Marketing e<i class="rlsn-brk"></i>design.</em></span></span>
         <span class="rlsn-line"><span><em class="rlsn-grad">Para clínicas e profissionais da saúde.</em></span></span>
       </h1>
       <p class="rlsn-lede">Social media, identidade visual e criação de sites para clínicas e profissionais da saúde que querem transmitir confiança, fortalecer sua presença digital e facilitar o contato de novos pacientes.</p>
-      <p style="margin:0 auto 22px;text-align:center;font-size:13px;line-height:1.6;">Atendimento presencial em Ipu, Ceará, e online para todo o Brasil. <a href="https://rlsn.com.br/marketing-para-clinicas/" style="color:#d8c7a0;text-decoration:underline;text-underline-offset:4px;">Conheça o trabalho da RLSN para a área da saúde</a>.</p>
-      <div class="rlsn-product-cta rlsn-product-cta-solo">
-        <a href="https://wa.me/5588999878583?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20RLSN%20e%20quero%20conversar%20sobre%20marketing%20e%20design%20para%20minha%20cl%C3%ADnica%20ou%20marca%20na%20sa%C3%BAde." class="rlsn-btn rlsn-magnetic"><span class="rlsn-btn-txt">Falar sobre meu projeto</span><span class="rlsn-btn-ico" aria-hidden="true"><svg class="rlsn-ar" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-      </div>
-      <span class="rlsn-product-note">Social media · Identidade visual · Sites</span>
-
-      
+      <p class="rlsn-hero-meta">Atendimento presencial em Ipu, Ceará, e online para todo o Brasil. <a href="https://rlsn.com.br/marketing-para-clinicas/">Conheça o trabalho da RLSN para a área da saúde</a>.</p>
+      <a href="https://wa.me/5588999878583?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20RLSN%20e%20quero%20solicitar%20um%20or%C3%A7amento%20para%20meu%20projeto." class="rlsn-quote-cta">
+        <span class="rlsn-quote-icon" aria-hidden="true"><svg viewBox="0 0 32 32" focusable="false"><path d="M16 2.5 19.6 12.4 29.5 16l-9.9 3.6L16 29.5l-3.6-9.9L2.5 16l9.9-3.6L16 2.5Z" fill="currentColor"/></svg></span>
+        <span class="rlsn-quote-copy"><strong>Solicitar um orçamento</strong><small>Sites, páginas de vendas, identidade visual e criativos.</small></span>
+        <span class="rlsn-quote-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
     </div>
+    <figure class="rlsn-hero-photo">
+      <img src="/assets/railson-capa.webp" alt="Railson Lima, designer e estrategista digital." loading="eager" fetchpriority="high" decoding="async">
+    </figure>
   </div>
   <a class="rlsn-cue" href="#rlsn-marcas"><span>Role para ver mais</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 2v11M4 9l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 </section>
