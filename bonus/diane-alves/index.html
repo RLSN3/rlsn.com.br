@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light" />
-    <meta name="description" content="Análise estratégica de vídeo para Dra. Diane Alves — diagnóstico dos reels, padrão identificado e 3 roteiros prontos. Bônus exclusivo preparado por Railson Lima, RLSN." />
+    <meta name="description" content="Análise estratégica de vídeo para Dra. Diane Alves — diagnóstico dos reels, programação mensal de conteúdo e 3 roteiros prontos. Bônus exclusivo preparado por Railson Lima, RLSN." />
     <link rel="icon" href="data:," />
     <title>Bônus exclusivo para Dra. Diane Alves</title>
     <style>
@@ -22,6 +22,7 @@
         --coral-deep: #e63e1f;
         --blue: #0b84ff;
         --blue-bright: #2e9bff;
+        --teal: #33d6c4;
         --ink: #111318;
         --muted: #4b5563;
         --muted-light: #9aa3b2;
@@ -109,6 +110,7 @@
         margin: 0 0 26px;
         max-width: 600px;
       }
+      .hero-text strong { color: #fff; font-weight: 700; }
       .hero-note {
         font-size: 13.5px;
         color: var(--muted-light);
@@ -151,6 +153,7 @@
         margin: 0 0 30px;
         max-width: 640px;
       }
+      .lead strong { color: var(--ink); }
       .note {
         font-size: 14.5px;
         line-height: 1.55;
@@ -169,6 +172,9 @@
         border-radius: 16px;
         padding: 22px;
       }
+      .card.wide { grid-column: 1 / -1; background: var(--dark); border-color: var(--dark); color: #fff; }
+      .card.wide p { color: #b9c2d0; }
+      .card.wide .num { color: var(--teal); }
       .card .num {
         font-size: 13px;
         font-weight: 800;
@@ -241,6 +247,129 @@
         margin: 0;
         color: #23272f;
       }
+      .row p + p { margin-top: 10px; }
+      .proof {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-top: 16px;
+      }
+      .proof-item {
+        background: var(--tint);
+        border-radius: 12px;
+        padding: 14px 16px;
+      }
+      .proof-item .n { font-size: 20px; font-weight: 800; letter-spacing: -0.01em; }
+      .proof-item .n span { color: var(--blue); }
+      .proof-item .t { font-size: 13.5px; line-height: 1.45; color: var(--muted); margin-top: 2px; }
+
+      /* fórmula do padrão */
+      .formula {
+        margin-top: 28px;
+        background: var(--dark);
+        color: #fff;
+        border-radius: 18px;
+        padding: 24px 22px;
+      }
+      .formula .flabel {
+        font-size: 12.5px; font-weight: 800; letter-spacing: 0.14em;
+        color: var(--teal); margin: 0 0 14px;
+      }
+      .formula-steps {
+        display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+        font-size: 15.5px; font-weight: 700; line-height: 1.4;
+      }
+      .formula-steps .fs {
+        background: rgba(255,255,255,0.08);
+        border: 1px solid rgba(255,255,255,0.16);
+        border-radius: 999px;
+        padding: 8px 14px;
+      }
+      .formula-steps .arrow { color: var(--blue-bright); font-weight: 800; }
+      .formula p { font-size: 14.5px; line-height: 1.6; color: #b9c2d0; margin: 16px 0 0; }
+
+      /* ---------- PROGRAMAÇÃO MENSAL ---------- */
+      .pillars { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 28px; }
+      .pillar {
+        font-size: 13.5px; font-weight: 700; color: var(--ink);
+        background: #fff; border: 1px solid var(--line);
+        border-radius: 999px; padding: 8px 14px;
+      }
+      .weeks { display: grid; gap: 16px; }
+      .week {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 24px 22px 20px;
+      }
+      .week-head {
+        display: flex; align-items: baseline; justify-content: space-between;
+        gap: 12px; flex-wrap: wrap; margin-bottom: 6px;
+      }
+      .week-head .wk {
+        font-size: 12.5px; font-weight: 800; letter-spacing: 0.12em; color: var(--coral-deep);
+      }
+      .week-head .goal-tag {
+        font-size: 12.5px; font-weight: 700; color: var(--blue);
+        background: var(--tint); border-radius: 999px; padding: 5px 12px;
+      }
+      .week h3 {
+        font-size: clamp(21px, 5.2vw, 25px);
+        font-weight: 800; letter-spacing: -0.015em; line-height: 1.2;
+        margin: 0 0 8px;
+      }
+      .week .why { font-size: 15px; line-height: 1.6; color: var(--muted); margin: 0 0 18px; }
+      .week .why strong { color: var(--ink); }
+      .themes { display: grid; gap: 10px; }
+      .theme {
+        display: flex; gap: 14px; align-items: flex-start;
+        background: var(--tint); border-radius: 14px; padding: 16px 18px;
+      }
+      .theme .tn {
+        flex: none; width: 28px; height: 28px; border-radius: 50%;
+        background: var(--blue); color: #fff;
+        font-size: 14px; font-weight: 800;
+        display: flex; align-items: center; justify-content: center; margin-top: 1px;
+      }
+      .theme h4 { font-size: 16.5px; font-weight: 800; line-height: 1.35; margin: 2px 0 4px; }
+      .theme p { font-size: 14.5px; line-height: 1.55; color: var(--muted); margin: 0; }
+      .theme .ready {
+        display: inline-block; margin-top: 8px;
+        font-size: 12px; font-weight: 800; letter-spacing: 0.06em;
+        color: var(--green);
+      }
+      .month-logic {
+        display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+        margin-top: 20px;
+      }
+      .logic-item {
+        background: var(--dark); color: #fff;
+        border-radius: 16px; padding: 20px;
+      }
+      .logic-item .v { font-size: 24px; font-weight: 800; letter-spacing: -0.01em; color: var(--teal); margin-bottom: 6px; }
+      .logic-item p { font-size: 14px; line-height: 1.55; color: #b9c2d0; margin: 0; }
+
+      /* CTA reutilizável */
+      .cta-block { margin-top: 28px; }
+      .cta-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 11px;
+        width: 100%;
+        min-height: 60px;
+        background: var(--coral);
+        color: #fff;
+        font-size: 17.5px;
+        font-weight: 800;
+        text-align: center;
+        text-decoration: none;
+        padding: 16px 24px;
+        border-radius: 14px;
+      }
+      .cta-btn:active { background: var(--coral-deep); }
+      .cta-btn svg { flex: none; }
+      .cta-under { font-size: 13.5px; color: var(--muted); text-align: center; margin: 14px 0 0; }
 
       /* roteiros */
       .script {
@@ -258,9 +387,7 @@
         color: var(--blue);
         margin: 0 0 8px;
       }
-      .script .eyebrow .badge {
-        color: var(--coral-deep);
-      }
+      .script .eyebrow .badge { color: var(--coral-deep); }
       .script h3 {
         font-size: clamp(21px, 5.4vw, 26px);
         font-weight: 800;
@@ -312,18 +439,18 @@
       .copy-btn:active { background: var(--tint); }
       .copy-btn.done { border-color: var(--green); color: var(--green); }
 
-      /* ---------- FINAL (escuro) ---------- */
+      /* ---------- PROPOSTA (escuro) ---------- */
       .final {
         background: #0a0b0e;
         color: #fff;
         padding: 60px 0 54px;
       }
       .final .lead { color: #b9c2d0; }
+      .final .lead strong { color: #fff; }
       .subhead {
         font-size: 13px; font-weight: 800; letter-spacing: 0.14em;
-        color: #fff; margin: 34px 0 16px;
+        color: #fff; margin: 38px 0 16px;
       }
-      .subhead:first-of-type { margin-top: 6px; }
       .receive { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
       .receive-item {
         display: flex; gap: 12px; align-items: flex-start;
@@ -332,13 +459,13 @@
       }
       .receive-item .check {
         flex: none; width: 24px; height: 24px; border-radius: 50%;
-        background: rgba(51, 214, 196, 0.16); color: #33d6c4;
+        background: rgba(51, 214, 196, 0.16); color: var(--teal);
         font-size: 13px; font-weight: 800;
         display: flex; align-items: center; justify-content: center; margin-top: 1px;
       }
       .receive-item h3 { font-size: 16px; font-weight: 800; margin: 0 0 4px; }
       .receive-item p { font-size: 14.5px; line-height: 1.55; color: #aeb6c2; margin: 0; }
-      .steps { display: grid; gap: 12px; margin-bottom: 18px; }
+      .steps { display: grid; gap: 12px; }
       .step {
         display: flex;
         gap: 16px;
@@ -372,18 +499,44 @@
         color: #aeb6c2;
         margin: 0;
       }
-      .change { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 14px; }
-      .change-item {
-        background: #fff; color: var(--ink);
-        border-radius: 16px; padding: 20px;
+
+      /* comparação */
+      .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      .compare-col {
+        border-radius: 18px; padding: 24px 22px;
+        background: var(--dark-card); border: 1px solid var(--dark-border);
       }
-      .change-item h3 { font-size: 16.5px; font-weight: 800; letter-spacing: -0.01em; margin: 0 0 6px; }
-      .change-item p { font-size: 14.5px; line-height: 1.55; color: var(--muted); margin: 0; }
-      .no-contract {
-        display: inline-block; font-size: 14px; font-weight: 700; color: #d7dde8;
-        border: 1px solid var(--dark-border); border-radius: 999px;
-        padding: 9px 16px; margin: 4px 0 30px;
+      .compare-col.with { background: #fff; color: var(--ink); border-color: #fff; }
+      .compare-col h3 { font-size: 17px; font-weight: 800; margin: 0 0 16px; }
+      .compare-col.with h3 { color: var(--blue); }
+      .compare-col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+      .compare-col li {
+        display: flex; gap: 10px; align-items: flex-start;
+        font-size: 15px; line-height: 1.5; color: #aeb6c2;
       }
+      .compare-col.with li { color: #23272f; font-weight: 600; }
+      .compare-col li .mark { flex: none; font-weight: 800; margin-top: 1px; }
+      .compare-col li .mark.x { color: var(--coral); }
+      .compare-col li .mark.v { color: var(--green); }
+
+      /* fácil dizer sim */
+      .easy { display: flex; flex-wrap: wrap; gap: 10px; }
+      .easy-item {
+        display: inline-flex; align-items: center; gap: 9px;
+        font-size: 14.5px; font-weight: 700; color: #e6ebf2;
+        border: 1px solid var(--dark-border); background: var(--dark-card);
+        border-radius: 999px; padding: 11px 17px;
+      }
+      .easy-item .check { color: var(--teal); font-weight: 800; }
+
+      .closing {
+        font-size: clamp(20px, 5.2vw, 26px);
+        font-weight: 800; letter-spacing: -0.015em; line-height: 1.35;
+        margin: 40px 0 8px; max-width: 640px;
+      }
+      .closing .blue { color: var(--blue-bright); }
+      .closing-sub { font-size: 16px; line-height: 1.65; color: #b9c2d0; margin: 0 0 30px; max-width: 620px; }
+
       .cta-box {
         background: #fff;
         color: var(--ink);
@@ -404,25 +557,6 @@
         color: var(--muted);
         max-width: 600px;
       }
-      .cta-btn {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 11px;
-        width: 100%;
-        min-height: 60px;
-        background: var(--coral);
-        color: #fff;
-        font-size: 17.5px;
-        font-weight: 800;
-        text-align: center;
-        text-decoration: none;
-        padding: 16px 24px;
-        border-radius: 14px;
-      }
-      .cta-btn:active { background: var(--coral-deep); }
-      .cta-under { font-size: 13.5px; color: var(--muted); text-align: center; margin: 14px 0 0; }
-      .cta-btn svg { flex: none; }
 
       footer {
         background: #0a0b0e;
@@ -439,12 +573,15 @@
         section { padding: 44px 0; }
         .cards { grid-template-columns: 1fr; }
         .receive { grid-template-columns: 1fr; }
-        .change { grid-template-columns: 1fr; }
+        .compare { grid-template-columns: 1fr; }
+        .month-logic { grid-template-columns: 1fr; }
+        .proof { grid-template-columns: 1fr; }
         .stats { grid-template-columns: 1fr; }
         .stat { display: flex; align-items: baseline; gap: 14px; }
         .stat .value { margin-bottom: 0; white-space: nowrap; }
         .row { grid-template-columns: 1fr; gap: 6px; padding: 18px 0; }
         .hero-top { margin-bottom: 34px; }
+        .cta-btn { font-size: 16px; }
       }
       @media (prefers-reduced-motion: reduce) {
         html { scroll-behavior: auto; }
@@ -461,19 +598,19 @@
         </div>
         <span class="pill">🎁 BÔNUS EXCLUSIVO • GRATUITO</span>
         <h1>Análise estratégica de vídeo para <span class="name">Dra. Diane Alves</span></h1>
-        <p class="hero-sub">Diagnóstico dos reels • padrão identificado • 3 roteiros prontos</p>
-        <p class="hero-text">Analisei os reels públicos de @dianealvesnutri e montei, de presente, uma análise do que já funciona no seu perfil — e 3 roteiros prontos para repetir esse padrão. É seu, mesmo que a gente nunca trabalhe junto.</p>
+        <p class="hero-sub">Diagnóstico dos reels • programação mensal • roteiros prontos</p>
+        <p class="hero-text">Analisei os reels públicos de @dianealvesnutri, identifiquei o padrão que faz as suas mulheres se reconhecerem e organizei tudo num presente: <strong>o diagnóstico, um mês inteiro de conteúdo programado e os 3 primeiros roteiros já escritos</strong>. É seu, mesmo que a gente nunca trabalhe junto.</p>
         <p class="hero-note">Bônus preparado só para Dra. Diane Alves em dezembro de 2026.</p>
         <div class="hero-bar"><span aria-hidden="true">🛡</span> Bônus exclusivo para Dra. Diane Alves</div>
       </div>
     </header>
 
-    <!-- SEÇÃO 1 -->
+    <!-- 1. O QUE VOCÊ RECEBE -->
     <section>
       <div class="wrap">
         <p class="kicker">O QUE VOCÊ RECEBE NESTE BÔNUS</p>
-        <h2>Quatro entregas, <span class="blue">de graça</span></h2>
-        <p class="lead">Normalmente isso faz parte do planejamento de um cliente. Aqui vai como presente, para você ver na prática o que dá pra fazer com os seus vídeos.</p>
+        <h2>Cinco entregas, <span class="blue">de graça</span></h2>
+        <p class="lead">Normalmente isso faz parte do planejamento de um cliente. Aqui vai como presente — feito a partir do seu perfil, do seu método e dos temas que a sua audiência já responde.</p>
         <div class="cards">
           <article class="card">
             <div class="num">01</div>
@@ -483,28 +620,33 @@
           <article class="card">
             <div class="num">02</div>
             <h3>O padrão identificado</h3>
-            <p>O caminho que seus melhores reels já seguem — história real, cena concreta, virada e convite suave — para repetir com intenção.</p>
+            <p>História real, cena concreta, virada e convite suave — o caminho que os seus melhores reels já seguem, agora para repetir com intenção.</p>
           </article>
           <article class="card">
             <div class="num">03</div>
-            <h3>3 roteiros prontos</h3>
-            <p>Com o gancho dos 3 primeiros segundos e a chamada final. O primeiro: “Eu já tive medo da própria mente”.</p>
+            <h3>Programação mensal completa</h3>
+            <p>Um mês inteiro organizado em 4 semanas, com objetivo e temas de vídeo para cada uma — sem você precisar pensar em pauta.</p>
           </article>
           <article class="card">
             <div class="num">04</div>
-            <h3>Como sair do papel</h3>
-            <p>O passo a passo da execução: quem faz o quê, do roteiro ao vídeo pronto.</p>
+            <h3>3 roteiros prontos</h3>
+            <p>Os 3 primeiros vídeos da programação já escritos, com gancho dos 3 primeiros segundos, fala, como gravar e legenda.</p>
+          </article>
+          <article class="card wide">
+            <div class="num">05</div>
+            <h3>A proposta completa para sair do papel</h3>
+            <p>Se você não quiser executar sozinha: como eu assumo programação, roteiros, gravação, edição e legenda — e você só aparece e fala.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- SEÇÃO 2 -->
-    <section class="tint" style="background:#fff; padding-top:8px;">
+    <!-- 2. DIAGNÓSTICO -->
+    <section style="padding-top:8px;">
       <div class="wrap">
-        <p class="kicker">UMA PRÉVIA DO DIAGNÓSTICO</p>
+        <p class="kicker">O DIAGNÓSTICO</p>
         <h2>O que os números <span class="blue">já mostram</span></h2>
-        <p class="note">Levantamento feito em 11/12/2026 nos reels públicos mais recentes de @dianealvesnutri. Curtidas e comentários, não vendas.</p>
+        <p class="note">Levantamento feito em 11/12/2026 nos reels públicos mais recentes de @dianealvesnutri — ansiedade e compulsão alimentar, nutrição comportamental + terapia, criadora do Método PDN, de Guaraciaba do Norte/CE para mulheres em vários países. Curtidas e comentários, não vendas.</p>
         <div class="stats">
           <div class="stat">
             <div class="value">7,5 mil</div>
@@ -522,29 +664,208 @@
         <div class="rows">
           <div class="row">
             <div class="tag ok">FUNCIONA</div>
-            <p>História pessoal, vulnerabilidade e posicionamento. O reel “Eu achei a sopa salgada… e falei” teve 145 curtidas e 25 comentários; “medo da própria mente”, 60 curtidas e 13 comentários. Quando você conta uma cena real e fala com verdade, as mulheres se reconhecem — e comentam.</p>
+            <div>
+              <p>História pessoal, vulnerabilidade e posicionamento. Quando você conta uma cena real e fala com verdade, as mulheres se reconhecem — e comentam. Não é um caso isolado, é um padrão que se repete:</p>
+              <div class="proof">
+                <div class="proof-item">
+                  <div class="n">145 <span>curtidas</span> · 25 <span>comentários</span></div>
+                  <div class="t">“Eu achei a sopa salgada… e falei” — posicionamento sem medo de aprovação</div>
+                </div>
+                <div class="proof-item">
+                  <div class="n">60 <span>curtidas</span> · 13 <span>comentários</span></div>
+                  <div class="t">“Medo da própria mente” — o medo da próxima crise de ansiedade</div>
+                </div>
+                <div class="proof-item">
+                  <div class="n">45 <span>curtidas</span> · 13 <span>comentários</span></div>
+                  <div class="t">“Ser nutricionista mudou meu cuidado” — história pessoal com virada</div>
+                </div>
+                <div class="proof-item">
+                  <div class="n">41 <span>curtidas</span> · 10 <span>comentários</span></div>
+                  <div class="t">“Achei que estava quebrada” — ansiedade contada sem máscara</div>
+                </div>
+              </div>
+            </div>
           </div>
           <div class="row">
             <div class="tag miss">FALTA</div>
-            <p>Repetir esse padrão com intenção. Reels educativos em formato de lista, ou com chamada de venda logo no começo, ficam entre 2 e 13 curtidas, com poucos comentários — mesmo com tema importante. Sem cena e sem gancho nos primeiros segundos, a pessoa passa direto.</p>
+            <p>Repetir esse padrão com intenção. Reels educativos em formato de lista — sintomas, GLP-1, temas importantes sem cena — e chamadas de venda logo no começo, como as de palavra-chave no direct, ficam entre <strong>2 e 13 curtidas</strong>, com poucos comentários. O tema é bom; o que falta é a cena e o gancho nos primeiros segundos. Sem isso, a pessoa passa direto — mesmo precisando ouvir exatamente aquilo.</p>
           </div>
           <div class="row">
             <div class="tag goal">OBJETIVO</div>
-            <p>Transformar história em constância: cena real, o que você sentiu, a virada, o aprendizado, convite suave. Sempre dentro das regras do CRN: sem antes e depois, sem promessa de resultado e sem expor paciente.</p>
+            <p>Transformar história em constância: os temas que você já domina — medo da crise, geladeira à noite e culpa, dieta e medo de recuperar o peso, posicionamento, corpo-mente-comportamento — organizados num mês inteiro, sempre dentro das regras do CRN: sem antes e depois, sem promessa de resultado, sem expor paciente e sem diagnóstico pelo Instagram.</p>
           </div>
+        </div>
+
+        <div class="formula">
+          <p class="flabel">A FÓRMULA QUE JÁ FUNCIONA NO SEU PERFIL</p>
+          <div class="formula-steps">
+            <span class="fs">Cena real</span><span class="arrow" aria-hidden="true">→</span>
+            <span class="fs">O que você sentiu</span><span class="arrow" aria-hidden="true">→</span>
+            <span class="fs">A virada</span><span class="arrow" aria-hidden="true">→</span>
+            <span class="fs">O aprendizado</span><span class="arrow" aria-hidden="true">→</span>
+            <span class="fs">Convite suave</span>
+          </div>
+          <p>É essa estrutura que organiza toda a programação mensal abaixo. O convite — como o “Agende seu diagnóstico” que você já usa — entra só no final, depois da identificação. Nunca nos primeiros segundos.</p>
         </div>
       </div>
     </section>
 
-    <!-- SEÇÃO 3 -->
+    <!-- 3. PROGRAMAÇÃO MENSAL -->
     <section class="tint">
       <div class="wrap">
-        <p class="kicker">3 ROTEIROS PRONTOS</p>
+        <p class="kicker">SUA PROGRAMAÇÃO MENSAL</p>
+        <h2>Um mês inteiro de conteúdo, <span class="blue">sem você pensar em nada</span></h2>
+        <p class="lead">Quatro semanas, dois vídeos por semana, cada semana com um objetivo. Os temas saem dos pilares que a sua audiência já responde — nada de pauta genérica:</p>
+        <div class="pillars">
+          <span class="pillar">Medo da crise e ansiedade</span>
+          <span class="pillar">Geladeira à noite e culpa</span>
+          <span class="pillar">Dieta, GLP-1 e medo de recuperar o peso</span>
+          <span class="pillar">Posicionamento sem culpa</span>
+          <span class="pillar">Corpo, mente e comportamento</span>
+          <span class="pillar">Mãe sobrecarregada</span>
+          <span class="pillar">Treino como cuidado, não punição</span>
+        </div>
+
+        <div class="weeks">
+          <article class="week">
+            <div class="week-head">
+              <span class="wk">SEMANA 1</span>
+              <span class="goal-tag">Objetivo: identificação</span>
+            </div>
+            <h3>A sua história abre o mês</h3>
+            <p class="why">É o formato dos seus reels mais comentados — <strong>“medo da própria mente” (60/13)</strong> e <strong>“achei que estava quebrada” (41/10)</strong>. A mulher ansiosa se reconhece primeiro; o conteúdo vem depois.</p>
+            <div class="themes">
+              <div class="theme">
+                <div class="tn">1</div>
+                <div>
+                  <h4>“Eu já tive medo da própria mente”</h4>
+                  <p>Medo da próxima crise, a angústia sem explicação e a virada: não era falta de força de vontade, era sobrecarga.</p>
+                  <span class="ready">✓ ROTEIRO PRONTO NESTE BÔNUS</span>
+                </div>
+              </div>
+              <div class="theme">
+                <div class="tn">2</div>
+                <div>
+                  <h4>“Ninguém ataca a geladeira quando está em paz”</h4>
+                  <p>A cena da noite, depois de um dia inteiro segurando tudo — e a culpa que alimenta o ciclo.</p>
+                  <span class="ready">✓ ROTEIRO PRONTO NESTE BÔNUS</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="week">
+            <div class="week-head">
+              <span class="wk">SEMANA 2</span>
+              <span class="goal-tag">Objetivo: educação</span>
+            </div>
+            <h3>A raiz do problema, sem lista fria</h3>
+            <p class="why">Os temas educativos que hoje ficam entre <strong>2 e 13 curtidas</strong> ganham cena e gancho. Mesmo conteúdo importante, contado do jeito que a sua audiência para para ouvir.</p>
+            <div class="themes">
+              <div class="theme">
+                <div class="tn">3</div>
+                <div>
+                  <h4>“Você não precisa de mais uma dieta”</h4>
+                  <p>Dieta, contagem de calorias, medicação — e mesmo assim a culpa ao comer e o medo de recuperar o peso.</p>
+                  <span class="ready">✓ ROTEIRO PRONTO NESTE BÔNUS</span>
+                </div>
+              </div>
+              <div class="theme">
+                <div class="tn">4</div>
+                <div>
+                  <h4>“Ansiedade não é falta de força de vontade”</h4>
+                  <p>Por que a mulher que “sabe o que fazer” continua descontando na comida — e o que isso realmente sinaliza.</p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="week">
+            <div class="week-head">
+              <span class="wk">SEMANA 3</span>
+              <span class="goal-tag">Objetivo: autoridade e método</span>
+            </div>
+            <h3>O Método PDN na prática</h3>
+            <p class="why">Depois da identificação e da raiz, a sua audiência entende <strong>como você trabalha</strong> — corpo, mente e comportamento juntos, sem promessa e sem expor paciente.</p>
+            <div class="themes">
+              <div class="theme">
+                <div class="tn">5</div>
+                <div>
+                  <h4>“Corpo, mente e comportamento: por onde eu começo”</h4>
+                  <p>O olhar do Método PDN explicado com uma cena do dia a dia, não com uma lista de sintomas.</p>
+                </div>
+              </div>
+              <div class="theme">
+                <div class="tn">6</div>
+                <div>
+                  <h4>“O que eu faço quando a vontade de descontar na comida aparece”</h4>
+                  <p>Você mostrando o seu próprio cuidado — o mesmo formato de “ser nutricionista mudou meu cuidado” (45/13).</p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="week">
+            <div class="week-head">
+              <span class="wk">SEMANA 4</span>
+              <span class="goal-tag">Objetivo: posicionamento e convite</span>
+            </div>
+            <h3>Posicionamento — e o convite, no lugar certo</h3>
+            <p class="why">O seu reel mais forte é de posicionamento: <strong>“sopa salgada” (145/25)</strong>. O mês fecha repetindo esse padrão e com o convite suave para o diagnóstico — no final do vídeo, nunca na abertura.</p>
+            <div class="themes">
+              <div class="theme">
+                <div class="tn">7</div>
+                <div>
+                  <h4>“Eu aprendi a me posicionar sem culpa”</h4>
+                  <p>Posicionamento sem medo de aprovação — o tema que mais gera comentário no seu perfil.</p>
+                </div>
+              </div>
+              <div class="theme">
+                <div class="tn">8</div>
+                <div>
+                  <h4>“Se você se reconheceu, o próximo passo é olhar para a raiz”</h4>
+                  <p>Recapitula o mês e convida, com calma, para o diagnóstico que você já oferece na bio.</p>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="month-logic">
+          <div class="logic-item">
+            <div class="v">8 vídeos</div>
+            <p>Dois por semana, cada um com objetivo: identificação, educação, método e convite.</p>
+          </div>
+          <div class="logic-item">
+            <div class="v">1 dia</div>
+            <p>Tudo gravado de uma vez só, sem travar a agenda do consultório semana após semana.</p>
+          </div>
+          <div class="logic-item">
+            <div class="v">0 pauta</div>
+            <p>Você não pensa em tema, gancho nem legenda. A programação chega pronta para aprovar.</p>
+          </div>
+        </div>
+        <p class="note" style="margin-top:20px;">Esta é a programação sugerida a partir da análise do seu perfil. No briefing, a gente ajusta temas, ordem e tom com você — nada é gravado sem a sua aprovação.</p>
+
+        <div class="cta-block">
+          <a class="cta-btn" href="https://wa.me/5588999878583" target="_blank" rel="noopener">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+            Quero minha programação mensal — chamar no WhatsApp
+          </a>
+          <p class="cta-under">Resposta direta do Railson, sem compromisso.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ROTEIROS -->
+    <section>
+      <div class="wrap">
+        <p class="kicker">OS 3 PRIMEIROS ROTEIROS JÁ ESTÃO PRONTOS</p>
         <h2>Para gravar <span class="blue">esta semana</span></h2>
-        <p class="note">30 a 45 segundos, falando para a câmera, com legenda na tela. Sem promessa de resultado, sem diagnóstico pelo Instagram.</p>
+        <p class="note">Os vídeos 1, 2 e 3 da programação já estão escritos abaixo — 30 a 45 segundos, falando para a câmera, com legenda na tela. Sem promessa de resultado, sem diagnóstico pelo Instagram. É só copiar e gravar, mesmo que você faça tudo sozinha.</p>
 
         <article class="script">
-          <p class="eyebrow">ROTEIRO 1 <span class="badge">— O MAIS RÁPIDO DE GRAVAR</span></p>
+          <p class="eyebrow">ROTEIRO 1 · SEMANA 1 <span class="badge">— O MAIS RÁPIDO DE GRAVAR</span></p>
           <h3>“Eu já tive medo da própria mente”</h3>
           <div class="block hook">
             <p class="blabel">GANCHO</p>
@@ -566,7 +887,7 @@
         </article>
 
         <article class="script">
-          <p class="eyebrow">ROTEIRO 2</p>
+          <p class="eyebrow">ROTEIRO 2 · SEMANA 1</p>
           <h3>“Ninguém ataca a geladeira quando está em paz”</h3>
           <div class="block hook">
             <p class="blabel">GANCHO</p>
@@ -588,7 +909,7 @@
         </article>
 
         <article class="script">
-          <p class="eyebrow">ROTEIRO 3</p>
+          <p class="eyebrow">ROTEIRO 3 · SEMANA 2</p>
           <h3>“Você não precisa de mais uma dieta”</h3>
           <div class="block hook">
             <p class="blabel">GANCHO</p>
@@ -611,26 +932,30 @@
       </div>
     </section>
 
-    <!-- SEÇÃO 4 -->
+    <!-- 5. PROPOSTA -->
     <section class="final">
       <div class="wrap">
         <p class="kicker">SE QUISER IR ALÉM</p>
-        <h2>Eu coloco esse plano <span class="blue">em prática pra você</span></h2>
-        <p class="lead">Este plano já é seu. Mas, se você não quer gastar o seu tempo pensando em roteiro, gravando sozinha e editando, eu assumo tudo — do roteiro ao vídeo pronto para postar. Você só aparece, fala com a sua audiência e aprova.</p>
+        <h2>Você só aparece e fala. <span class="blue">Eu cuido de todo o resto.</span></h2>
+        <p class="lead">O diagnóstico, a programação e os roteiros já são seus. Mas você já tem <strong>910 publicações</strong> e uma agenda de consultório para cuidar — constância não pode depender de sobrar tempo. Se você não quer pensar em pauta, transformar tema bom em gancho, gravar sozinha, editar e legendar, eu assumo tudo: do roteiro ao vídeo pronto para postar.</p>
 
-        <p class="subhead">O QUE VOCÊ RECEBE</p>
+        <p class="subhead">TUDO QUE ESTÁ INCLUSO</p>
         <div class="receive">
           <div class="receive-item"><span class="check" aria-hidden="true">✓</span><div>
-            <h3>Roteiros pensados para você</h3>
-            <p>Estratégicos, feitos para o Método PDN e para a sua audiência — no padrão que já gera identificação no seu perfil, com gancho nos 3 primeiros segundos.</p>
+            <h3>Programação mensal de conteúdo</h3>
+            <p>As 4 semanas organizadas por objetivo — identificação, educação, Método PDN e convite — nos pilares que a sua audiência já responde.</p>
+          </div></div>
+          <div class="receive-item"><span class="check" aria-hidden="true">✓</span><div>
+            <h3>Roteiros estratégicos, aprovados por você</h3>
+            <p>Cada vídeo escrito na fórmula cena real → virada → aprendizado → convite suave, com gancho nos 3 primeiros segundos. Você lê e aprova antes de gravar.</p>
           </div></div>
           <div class="receive-item"><span class="check" aria-hidden="true">✓</span><div>
             <h3>Direção de gravação</h3>
-            <p>Eu conduzo a gravação: enquadramento, luz, ritmo e o jeito de falar. Você não precisa decorar nem gravar sozinha.</p>
+            <p>Eu conduzo enquadramento, luz, ritmo e o jeito de falar. Você não decora, não grava sozinha e não precisa refazer dez vezes.</p>
           </div></div>
           <div class="receive-item"><span class="check" aria-hidden="true">✓</span><div>
             <h3>Captação em um dia só</h3>
-            <p>Gravamos tudo de uma vez, sem travar a agenda do seu consultório e sem você parar a semana para produzir conteúdo.</p>
+            <p>Gravamos o mês inteiro de uma vez, sem travar a agenda do consultório e sem você parar a semana para produzir conteúdo.</p>
           </div></div>
           <div class="receive-item"><span class="check" aria-hidden="true">✓</span><div>
             <h3>Edição dinâmica</h3>
@@ -641,8 +966,12 @@
             <p>Quem assiste sem som acompanha tudo. A sua mensagem chega inteira, mesmo no mudo.</p>
           </div></div>
           <div class="receive-item"><span class="check" aria-hidden="true">✓</span><div>
-            <h3>Pronto para postar, com a sua aprovação</h3>
-            <p>Vídeos entregues em até 5 dias após a gravação, e nada vai ao ar sem você aprovar antes.</p>
+            <h3>Capas e legendas dos posts</h3>
+            <p>Capa de cada vídeo e legenda escrita no seu tom, com a chamada certa para comentário, salvamento ou diagnóstico.</p>
+          </div></div>
+          <div class="receive-item"><span class="check" aria-hidden="true">✓</span><div>
+            <h3>Entrega em até 5 dias, com a sua aprovação</h3>
+            <p>Vídeos prontos para publicar em até 5 dias após a gravação, com ajustes pontuais — e nada vai ao ar sem você aprovar antes.</p>
           </div></div>
         </div>
 
@@ -650,51 +979,71 @@
         <div class="steps">
           <div class="step"><div class="n">1</div><div>
             <h3>Briefing rápido</h3>
-            <p>Uma conversa curta para eu entender o seu momento, o Método PDN e o que você quer comunicar.</p>
+            <p>Uma conversa curta para eu entender o seu momento, o Método PDN e o que você quer comunicar neste mês.</p>
           </div></div>
           <div class="step"><div class="n">2</div><div>
-            <h3>Roteiros aprovados por você</h3>
-            <p>Você lê e aprova cada roteiro antes de gravar. Nada é gravado sem o seu “pode ir”.</p>
+            <h3>Programação e roteiros aprovados</h3>
+            <p>Você recebe as 4 semanas e cada roteiro para ler com calma. Nada é gravado sem o seu “pode ir”.</p>
           </div></div>
           <div class="step"><div class="n">3</div><div>
             <h3>Um dia de gravação</h3>
-            <p>Vou até você, dirijo e capto tudo de uma vez.</p>
+            <p>Vou até você, dirijo e capto o mês inteiro de uma vez.</p>
           </div></div>
           <div class="step"><div class="n">4</div><div>
             <h3>Edição e legenda</h3>
-            <p>Edição dinâmica e legenda palavra por palavra, dentro das regras do CRN.</p>
+            <p>Edição dinâmica e legenda palavra por palavra, dentro das regras do CRN — sem antes e depois, sem promessa, sem expor paciente.</p>
           </div></div>
           <div class="step"><div class="n">5</div><div>
             <h3>Entrega pronta para publicar</h3>
-            <p>Em até 5 dias após a gravação, você recebe os vídeos prontos — é só postar.</p>
+            <p>Em até 5 dias após a gravação, você recebe os vídeos prontos, com capa e legenda. É só postar nos dias programados.</p>
           </div></div>
         </div>
 
-        <p class="subhead">O QUE MUDA PARA VOCÊ</p>
-        <div class="change">
-          <div class="change-item">
-            <h3>Constância sem gastar o seu tempo</h3>
-            <p>Você mantém o perfil ativo sem pensar em roteiro, gravar sozinha ou editar.</p>
+        <p class="subhead">FAZER SOZINHA × COMIGO</p>
+        <div class="compare">
+          <div class="compare-col">
+            <h3>Do jeito de hoje, sozinha</h3>
+            <ul>
+              <li><span class="mark x" aria-hidden="true">✕</span>Pensar em tema toda semana, entre um atendimento e outro</li>
+              <li><span class="mark x" aria-hidden="true">✕</span>Tema bom virando lista fria, sem gancho — 2 a 13 curtidas</li>
+              <li><span class="mark x" aria-hidden="true">✕</span>Gravar sozinha, refazer várias vezes, travar na câmera</li>
+              <li><span class="mark x" aria-hidden="true">✕</span>Editar, legendar e escrever a legenda no tempo que sobra</li>
+              <li><span class="mark x" aria-hidden="true">✕</span>Semana corrida no consultório = perfil parado</li>
+            </ul>
           </div>
-          <div class="change-item">
-            <h3>Perfil mais profissional</h3>
-            <p>Conteúdo organizado, com a sua cara e o seu método apresentados com clareza.</p>
-          </div>
-          <div class="change-item">
-            <h3>Autoridade no seu tema</h3>
-            <p>Ansiedade e compulsão alimentar explicadas com a sua voz — e dentro das regras do CRN.</p>
+          <div class="compare-col with">
+            <h3>Com a programação pronta</h3>
+            <ul>
+              <li><span class="mark v" aria-hidden="true">✓</span>Mês inteiro programado, semana a semana, por objetivo</li>
+              <li><span class="mark v" aria-hidden="true">✓</span>Cada tema com cena, gancho e convite no lugar certo</li>
+              <li><span class="mark v" aria-hidden="true">✓</span>Um dia de gravação dirigida — você só aparece e fala</li>
+              <li><span class="mark v" aria-hidden="true">✓</span>Edição, legenda, capa e legenda do post por minha conta</li>
+              <li><span class="mark v" aria-hidden="true">✓</span>Constância sustentada pela programação, não pelo tempo que sobra</li>
+            </ul>
           </div>
         </div>
-        <span class="no-contract">Mês a mês, sem fidelidade — você continua só enquanto fizer sentido.</span>
+
+        <p class="subhead">POR QUE É FÁCIL DIZER SIM</p>
+        <div class="easy">
+          <span class="easy-item"><span class="check" aria-hidden="true">✓</span>Mês a mês, sem fidelidade</span>
+          <span class="easy-item"><span class="check" aria-hidden="true">✓</span>Sem travar a agenda do consultório</span>
+          <span class="easy-item"><span class="check" aria-hidden="true">✓</span>Sem gravar sozinha</span>
+          <span class="easy-item"><span class="check" aria-hidden="true">✓</span>Sem pensar em roteiro</span>
+          <span class="easy-item"><span class="check" aria-hidden="true">✓</span>Nada vai ao ar sem a sua aprovação</span>
+          <span class="easy-item"><span class="check" aria-hidden="true">✓</span>Dentro das regras do CRN, sem expor paciente</span>
+        </div>
+
+        <p class="closing">Enquanto você cuida das suas pacientes, o seu perfil continua presente — <span class="blue">constante, profissional e com a sua voz.</span></p>
+        <p class="closing-sub">Você continua só enquanto fizer sentido: mês a mês, sem fidelidade e sem compromisso além do mês. O próximo passo é uma conversa.</p>
 
         <div class="cta-box">
-          <h3>Quer seus vídeos prontos sem gravar sozinha?</h3>
-          <p>Chama no WhatsApp e a gente conversa direto: eu te explico como funciona e você decide, sem compromisso.</p>
+          <h3>Quer sua programação mensal pronta, sem gravar sozinha?</h3>
+          <p>Chama no WhatsApp e a gente conversa direto: eu te explico como funciona, a gente ajusta a programação ao seu momento e você decide, sem compromisso.</p>
           <a class="cta-btn" href="https://wa.me/5588999878583" target="_blank" rel="noopener">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
-            Quero meus vídeos prontos — chamar no WhatsApp
+            Quero minha programação mensal — chamar no WhatsApp
           </a>
-          <p class="cta-under">Resposta direta do Railson, sem robô e sem rodeio.</p>
+          <p class="cta-under">Resposta direta do Railson, sem compromisso.</p>
         </div>
       </div>
     </section>
