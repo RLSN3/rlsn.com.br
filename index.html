@@ -403,6 +403,19 @@ a.card:hover .vm{color:#fff;gap:12px}
 .dc:hover{translate:0 -6px;border-color:rgba(74,134,255,.4)}
 .dc .im{position:relative;aspect-ratio:9/16;max-height:620px;background:#0B0C11}
 .dc .im.ph{aspect-ratio:540/650}
+.hbg .harc{position:absolute;inset:0}
+.harc em{position:absolute;left:50%;top:104%;border-radius:50%;transform:translate(-50%,-50%);border:1px solid rgba(74,134,255,.2)}
+.harc em:nth-child(1){width:min(940px,128vw);aspect-ratio:1;border-color:rgba(74,134,255,.5);box-shadow:0 0 120px rgba(37,99,235,.35),inset 0 0 120px rgba(37,99,235,.2);animation:hglow 9s ease-in-out infinite}
+.harc em:nth-child(2){width:min(1300px,176vw);aspect-ratio:1;border-color:rgba(74,134,255,.24)}
+.harc em:nth-child(3){width:min(1660px,224vw);aspect-ratio:1;border-color:rgba(74,134,255,.14)}
+.harc em:nth-child(4){width:min(2020px,272vw);aspect-ratio:1;border-color:rgba(74,134,255,.08)}
+.harc u{position:absolute;left:50%;top:104%;width:min(940px,128vw);aspect-ratio:1;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 58%,rgba(37,99,235,.9) 68%,#40E0D0 76%,#A9C3FF 82%,transparent 92%);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 1.5px));mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 1.5px));animation:hspin 12s linear infinite;will-change:transform}
+.harc u+u{width:min(1300px,176vw);opacity:.55;animation-duration:18s;animation-direction:reverse}
+.harc u:first-of-type{filter:drop-shadow(0 0 10px rgba(74,134,255,.8))}
+@keyframes hspin{from{transform:translate(-50%,-50%) rotate(0)}to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes hglow{0%,100%{box-shadow:0 0 120px rgba(37,99,235,.35),inset 0 0 120px rgba(37,99,235,.2);border-color:rgba(74,134,255,.5)}50%{box-shadow:0 0 150px rgba(64,224,208,.22),inset 0 0 130px rgba(74,134,255,.24);border-color:rgba(169,195,255,.55)}}
+@media(max-width:700px){.harc em,.harc u{top:100%}}
+@media(prefers-reduced-motion:reduce){.harc u{display:none}}
 .grain{opacity:.5;mix-blend-mode:overlay;background-image:url(assets/textura.svg?v=3);background-size:6px 3px}
 .dc .im img,.dc .im video{width:100%;height:100%;object-fit:cover;display:block}
 .dc .cp{padding:16px 18px 18px}
@@ -491,7 +504,7 @@ stroke-width: 0px;
 
 <main>
 <section class="hero" id="top">
- <div class="hbg" aria-hidden="true"><i></i><i></i><i></i><canvas id="rain"></canvas><b class="grid"></b><b class="floor"></b></div>
+ <div class="hbg" aria-hidden="true"><i></i><i></i><i></i><b class="floor"></b><span class="harc"><em></em><em></em><em></em><em></em><u></u><u></u></span></div>
  <div class="arc harc" aria-hidden="true"><i></i><i></i><i></i></div>
  <div class="hwrap">
   <h1 class="htitle"><span class="t1">Design que</span><span class="t2">posiciona.</span><span class="mk" aria-hidden="true"><span class="mk-in"><img src="assets/rl-3d.webp" alt="" width="456" height="705"><i class="shine"></i></span></span></h1>
