@@ -437,7 +437,7 @@ a.card:hover .vm{color:#fff;gap:12px}
 .fin .soc a:hover{background:var(--blue)}
 .fin .soc svg{width:18px;height:18px}
 .fin .cp{width:100%;margin-top:6px;font-size:13px;color:#7D8291}
-@media(min-width:901px){.htitle .mk{left:4.62em;top:-.92em;width:1.2em}.hinfo{width:350px}}
+@media(min-width:901px){.htitle .mk{left:4.82em;top:-.92em;width:1.2em}.hinfo{width:380px}}
 @media(max-width:900px){.hinfo .yr{display:block}.hcta{justify-content:center}}
 @media(prefers-reduced-motion:reduce){.mq .tr{animation:none}}
 
@@ -648,7 +648,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href*="wa.me/"
 
 /* revelação e contadores */
 $$('.pn,.ein').forEach(p=>{let i=0;p.querySelectorAll('.rv').forEach(r=>r.style.setProperty('--d',Math.min(i++,6)))});
-const count=el=>{const to=+el.dataset.to,pre=el.dataset.pre||'',suf=el.dataset.suf||'';if(calm)return;const t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/1400),e=1-Math.pow(1-k,3);el.textContent=pre+Math.round(to*e)+suf;if(k<1)requestAnimationFrame(f)})(t0)};
+const count=el=>{const to=+el.dataset.to,pre=el.dataset.pre||'',suf=el.dataset.suf||'';if(calm)return;const t0=performance.now();(function f(t){const k=Math.max(0,Math.min(1,(t-t0)/1400)),e=1-Math.pow(1-k,3);el.textContent=pre+Math.round(to*e)+suf;if(k<1)requestAnimationFrame(f)})(t0)};
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');e.target.querySelectorAll('.n[data-to]').forEach(count);io.unobserve(e.target)}),{threshold:0,rootMargin:'0px 0px -8% 0px'});
 $$('.rv').forEach(r=>io.observe(r));
 
