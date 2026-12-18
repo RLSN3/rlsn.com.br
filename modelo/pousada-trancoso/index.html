@@ -23,7 +23,7 @@
 <meta name="twitter:image" content="https://rlsn.com.br/modelo/pousada-trancoso/og.jpg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Figtree:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500;1,600&display=swap" rel="stylesheet" />
 <style>
   :root{
     --verde:#0e2f26; --verde-2:#0a241d; --verde-claro:#17604e;
@@ -33,11 +33,12 @@
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
-  body{font-family:"Public Sans",system-ui,-apple-system,sans-serif;background:var(--areia);color:var(--tinta);line-height:1.6;-webkit-font-smoothing:antialiased}
+  body{font-family:"Figtree",system-ui,-apple-system,sans-serif;background:var(--areia);color:var(--tinta);line-height:1.6;-webkit-font-smoothing:antialiased}
   img{display:block;max-width:100%}
   a{color:inherit}
   .wrap{width:min(1160px,100% - 40px);margin-inline:auto}
-  h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.04}
+  h1,h2,h3{font-family:"Bricolage Grotesque","Figtree",sans-serif;font-weight:700;line-height:1.08;letter-spacing:-.02em}
+  h1 em,h2 em,h3 em{font-style:normal}
   .rotulo{display:inline-flex;align-items:center;gap:10px;font-size:.76rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--verde-claro)}
   .rotulo::before{content:"";width:34px;height:2px;background:var(--amarelo);border-radius:2px}
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:14px 26px;border-radius:999px;text-decoration:none;font-weight:800;font-size:1rem;border:2px solid transparent;cursor:pointer;font-family:inherit;transition:background .18s ease,transform .18s ease}
@@ -59,9 +60,9 @@
   .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,36,29,.6) 0%,rgba(10,36,29,.12) 30%,rgba(10,36,29,.38) 52%,rgba(10,36,29,.84) 80%,rgba(10,36,29,.97) 100%)}
   .hero-topo{position:absolute;z-index:3;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:20px 0}
   .marca{display:flex;align-items:center;gap:12px;text-decoration:none;flex:none}
-  .marca-selo{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--amarelo);color:var(--verde-2);font-family:"Cormorant Garamond",serif;font-size:1.55rem;font-weight:700;line-height:1;padding-bottom:3px;border:2px solid rgba(255,253,246,.7)}
+  .marca-selo{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--amarelo);color:var(--verde-2);font-family:"Bricolage Grotesque",sans-serif;font-size:1.4rem;font-weight:800;line-height:1;border:2px solid rgba(255,253,246,.7)}
   .marca-texto{line-height:1.12}
-  .marca-texto strong{display:block;font-family:"Cormorant Garamond",serif;font-size:1.35rem;letter-spacing:.14em;text-transform:uppercase}
+  .marca-texto strong{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:1.18rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
   .marca-texto span{font-size:.68rem;font-weight:700;letter-spacing:.26em;text-transform:uppercase;opacity:.88}
   .nav{display:flex;gap:26px;font-weight:600;font-size:.94rem}
   .nav a{text-decoration:none;opacity:.92}
@@ -69,9 +70,10 @@
   .hero-topo .btn{min-height:46px;padding:11px 20px;font-size:.92rem}
   .hero-conteudo{position:relative;z-index:2;padding:150px 0 118px}
   .hero-local{display:inline-flex;align-items:center;gap:8px;background:rgba(10,36,29,.55);border:1px solid rgba(255,253,246,.35);backdrop-filter:blur(6px);border-radius:999px;padding:8px 16px;font-size:.78rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
-  .hero h1{font-size:clamp(3.4rem,10vw,7rem);letter-spacing:.04em;text-transform:uppercase;margin:18px 0 4px;text-shadow:0 2px 30px rgba(0,0,0,.4)}
-  .hero h1 em{font-style:italic;text-transform:none;letter-spacing:0;color:var(--amarelo)}
-  .hero-frase{font-family:"Cormorant Garamond",serif;font-size:clamp(1.6rem,4vw,2.5rem);line-height:1.15;text-shadow:0 2px 18px rgba(10,36,29,.85),0 1px 4px rgba(10,36,29,.9)}
+  .hero h1{font-size:clamp(3.2rem,9.5vw,6.4rem);font-weight:800;letter-spacing:-.01em;line-height:.98;text-transform:uppercase;margin:18px 0 6px;text-shadow:0 2px 30px rgba(0,0,0,.4)}
+  .hero h1 em{text-transform:none;letter-spacing:0;color:var(--amarelo)}
+  .hero-frase{font-family:"Bricolage Grotesque",sans-serif;font-weight:600;font-size:clamp(1.45rem,3.6vw,2.15rem);line-height:1.2;letter-spacing:-.01em;max-width:760px;text-shadow:0 2px 18px rgba(10,36,29,.85),0 1px 4px rgba(10,36,29,.9)}
+  .hero-frase em{font-style:normal;color:var(--amarelo)}
   .hero-sub{max-width:580px;margin-top:12px;font-size:clamp(1rem,2.4vw,1.16rem);color:rgba(255,253,246,.96);text-shadow:0 1px 10px rgba(10,36,29,.85)}
   .hero-acoes{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
   .hero-provas{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:24px;font-size:.9rem;font-weight:700;color:rgba(255,253,246,.92)}
@@ -82,7 +84,7 @@
   .reserva{position:relative;z-index:5;margin-top:-72px}
   .reserva-card{background:var(--creme);border-radius:22px;box-shadow:0 28px 60px rgba(14,47,38,.22);padding:24px 26px;border-top:5px solid var(--amarelo)}
   .reserva-cabeca{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:baseline;justify-content:space-between;margin-bottom:16px}
-  .reserva-cabeca h2{font-size:1.9rem;color:var(--verde)}
+  .reserva-cabeca h2{font-size:1.65rem;color:var(--verde)}
   .reserva-cabeca p{font-size:.92rem;color:var(--suave);font-weight:600}
   .reserva-form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1.25fr) auto;gap:14px;align-items:end}
   .campo{min-width:0}
@@ -95,7 +97,7 @@
   /* ESTRUTURA */
   section{padding:84px 0}
   .cabeca{max-width:680px;margin-bottom:42px}
-  .cabeca h2{font-size:clamp(2.2rem,5.4vw,3.4rem);margin:14px 0 12px;color:var(--verde)}
+  .cabeca h2{font-size:clamp(2rem,4.8vw,3rem);margin:14px 0 12px;color:var(--verde)}
   .cabeca h2 em{color:var(--ouro)}
   .cabeca p{color:var(--suave);font-size:1.05rem}
   .sobre-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:56px;align-items:center}
@@ -103,9 +105,9 @@
   .sobre-fotos .principal{border-radius:var(--raio);aspect-ratio:4/3.35;object-fit:cover;width:100%}
   .sobre-fotos .secundaria{position:absolute;right:-14px;bottom:-34px;width:45%;aspect-ratio:3/3.5;object-fit:cover;border-radius:16px;border:6px solid var(--areia);box-shadow:0 24px 50px rgba(14,47,38,.25)}
   .sobre-selo{position:absolute;left:-14px;top:-22px;background:var(--amarelo);color:var(--verde-2);border-radius:16px;padding:14px 18px;box-shadow:0 16px 36px rgba(14,47,38,.22);max-width:240px}
-  .sobre-selo strong{font-family:"Cormorant Garamond",serif;font-size:1.45rem;line-height:1.05;display:block}
+  .sobre-selo strong{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:1.25rem;line-height:1.12;letter-spacing:-.01em;display:block}
   .sobre-selo span{font-size:.82rem;font-weight:700;line-height:1.35;display:block;margin-top:4px}
-  .sobre-texto h2{font-size:clamp(2.2rem,5.4vw,3.4rem);margin:14px 0 16px;color:var(--verde)}
+  .sobre-texto h2{font-size:clamp(2rem,4.8vw,3rem);margin:14px 0 16px;color:var(--verde)}
   .sobre-texto h2 em{color:var(--ouro)}
   .sobre-texto p{color:var(--suave);font-size:1.05rem;margin-bottom:14px}
   .sobre-texto p strong{color:var(--tinta)}
@@ -123,7 +125,7 @@
   .perfil span{font-size:.9rem;color:var(--suave)}
   .perfil:hover{border-color:var(--amarelo)}
   .grupo-titulo{display:flex;align-items:baseline;gap:16px;margin:38px 0 20px}
-  .grupo-titulo h3{font-size:2rem;color:var(--verde)}
+  .grupo-titulo h3{font-size:1.7rem;color:var(--verde)}
   .grupo-titulo span{color:var(--suave);font-weight:600;font-size:.93rem}
   .chales{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
   .chale{background:var(--areia);border-radius:var(--raio);overflow:hidden;display:flex;flex-direction:column}
@@ -132,7 +134,7 @@
   .chale:hover .chale-foto img{transform:scale(1.05)}
   .selo-ideal{position:absolute;left:14px;top:14px;background:rgba(10,36,29,.82);color:var(--creme);font-size:.74rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:7px 12px;border-radius:999px;backdrop-filter:blur(4px)}
   .chale-corpo{padding:22px;display:flex;flex-direction:column;flex:1}
-  .chale h4{font-family:"Cormorant Garamond",serif;font-size:1.65rem;line-height:1.1;color:var(--verde)}
+  .chale h4{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:1.35rem;line-height:1.15;letter-spacing:-.01em;color:var(--verde)}
   .camas{font-weight:800;font-size:.88rem;color:var(--ouro);margin:6px 0 8px}
   .chale p{color:var(--suave);font-size:.94rem}
   .tags{list-style:none;display:flex;flex-wrap:wrap;gap:7px;margin:16px 0 20px}
@@ -142,20 +144,20 @@
   .suite{border:1.5px solid #e2d4b4;border-top:6px solid var(--amarelo);border-radius:18px;padding:24px 22px;display:flex;flex-direction:column;background:#fff}
   .suite.destaque{border-top-color:var(--verde-claro);background:var(--areia)}
   .suite .categoria{font-size:.74rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--ouro)}
-  .suite h4{font-family:"Cormorant Garamond",serif;font-size:1.7rem;color:var(--verde);margin:6px 0 4px;line-height:1.1}
+  .suite h4{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:1.4rem;color:var(--verde);margin:6px 0 4px;line-height:1.15;letter-spacing:-.01em}
   .suite p{color:var(--suave);font-size:.94rem}
   .suite ul{list-style:none;margin:16px 0 20px;display:grid;gap:8px;font-size:.92rem;font-weight:600}
   .suite ul li{display:flex;gap:9px;align-items:flex-start}
   .suite ul svg{flex:none;margin-top:3px;color:var(--verde-claro)}
   .suite .btn{margin-top:auto;min-height:48px;padding:12px 16px;font-size:.93rem;width:100%}
   .nota-hospedagem{margin-top:26px;background:var(--verde);color:var(--areia);border-radius:18px;padding:24px 28px;display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}
-  .nota-hospedagem strong{font-family:"Cormorant Garamond",serif;font-size:1.6rem;color:var(--creme);display:block;line-height:1.15}
+  .nota-hospedagem strong{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:1.35rem;color:var(--creme);display:block;line-height:1.2;letter-spacing:-.01em}
   .nota-hospedagem span{color:rgba(247,240,223,.82);font-size:.95rem}
 
   /* AVALIAÇÕES */
   .avaliacoes-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
   .avaliacao{background:var(--creme);border:1px solid #e7dbc0;border-radius:var(--raio);padding:28px;display:flex;flex-direction:column}
-  .aspas{font-family:"Cormorant Garamond",serif;font-size:3rem;line-height:.6;color:var(--amarelo);margin-bottom:16px}
+  .aspas{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:2.6rem;line-height:.6;color:var(--amarelo);margin-bottom:16px}
   .avaliacao blockquote{font-size:1.04rem;line-height:1.55;flex:1}
   .avaliacao figcaption{margin-top:20px;padding-top:16px;border-top:1px solid #e7dbc0;font-size:.9rem;color:var(--suave)}
   .avaliacao figcaption strong{color:var(--verde);display:block;font-size:.98rem}
@@ -164,7 +166,7 @@
   .noites{background:var(--verde-2);color:var(--areia)}
   .noites-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:56px;align-items:center}
   .noites .rotulo{color:var(--amarelo)}
-  .noites h2{font-size:clamp(2.2rem,5.4vw,3.4rem);margin:14px 0 16px;color:var(--creme)}
+  .noites h2{font-size:clamp(2rem,4.8vw,3rem);margin:14px 0 16px;color:var(--creme)}
   .noites h2 em{color:var(--amarelo)}
   .noites p{color:rgba(247,240,223,.84);font-size:1.05rem;margin-bottom:14px}
   .cardapio{display:flex;flex-wrap:wrap;gap:9px;margin:22px 0 26px}
@@ -173,7 +175,7 @@
   .noite-ponto{border:1px solid rgba(247,240,223,.22);border-radius:16px;padding:18px}
   .noite-ponto strong{display:block;color:var(--creme);line-height:1.3}
   .noite-ponto span{font-size:.88rem;color:rgba(247,240,223,.74);line-height:1.45;display:block;margin-top:3px}
-  .noite-ponto .hora{font-family:"Cormorant Garamond",serif;font-size:1.7rem;color:var(--amarelo);line-height:1.1}
+  .noite-ponto .hora{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:1.35rem;color:var(--amarelo);line-height:1.15;letter-spacing:-.01em}
   .noites-foto{border-radius:var(--raio);width:100%;aspect-ratio:4/3.1;object-fit:cover;box-shadow:0 30px 60px rgba(0,0,0,.4)}
   .noites-acoes{display:flex;flex-wrap:wrap;gap:12px}
 
@@ -192,8 +194,8 @@
   .horarios{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
   .horario{background:var(--areia);border-radius:16px;padding:18px;text-align:center}
   .horario span{display:block;font-size:.74rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--suave)}
-  .horario strong{font-family:"Cormorant Garamond",serif;font-size:1.55rem;color:var(--verde);line-height:1.2}
-  .local-texto h2{font-size:clamp(2.2rem,5vw,3.2rem);margin:14px 0 14px;color:var(--verde)}
+  .horario strong{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:1.25rem;color:var(--verde);line-height:1.25;letter-spacing:-.01em}
+  .local-texto h2{font-size:clamp(2rem,4.6vw,2.9rem);margin:14px 0 14px;color:var(--verde)}
   .local-texto>p{color:var(--suave);font-size:1.05rem;margin-bottom:18px}
   .endereco{font-size:1.08rem;font-weight:700;line-height:1.5;margin-bottom:22px}
   .endereco span{color:var(--suave);font-weight:600}
@@ -202,7 +204,7 @@
   .faq details{background:var(--areia);border:1px solid #e7dbc0;border-radius:14px;padding:4px 20px}
   .faq summary{cursor:pointer;font-weight:800;color:var(--verde);padding:14px 0;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center}
   .faq summary::-webkit-details-marker{display:none}
-  .faq summary::after{content:"+";font-family:"Cormorant Garamond",serif;font-size:1.6rem;line-height:1;color:var(--ouro);flex:none}
+  .faq summary::after{content:"+";font-family:"Figtree",sans-serif;font-weight:700;font-size:1.4rem;line-height:1;color:var(--ouro);flex:none}
   .faq details[open] summary::after{content:"–"}
   .faq details p{color:var(--suave);padding:0 0 16px;font-size:.97rem}
 
@@ -211,7 +213,7 @@
   .cta-final img.fundo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 60%}
   .cta-final::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,36,29,.6),rgba(10,36,29,.9))}
   .cta-final .wrap{position:relative;z-index:1}
-  .cta-final h2{font-size:clamp(2.4rem,6vw,4rem);max-width:740px;margin:0 auto 16px}
+  .cta-final h2{font-size:clamp(2.2rem,5.4vw,3.5rem);max-width:740px;margin:0 auto 16px}
   .cta-final h2 em{color:var(--amarelo)}
   .cta-final p{max-width:560px;margin:0 auto 30px;color:rgba(255,253,246,.92);font-size:1.08rem}
   .cta-acoes{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
@@ -271,7 +273,7 @@
     .noites-pontos{grid-template-columns:1fr}
     .horarios{grid-template-columns:1fr 1fr 1fr;gap:9px}
     .horario{padding:14px 6px}
-    .horario strong{font-size:1.25rem}
+    .horario strong{font-size:1.05rem}
     .sobre-fotos .secundaria{right:0}
     .sobre-selo{left:0}
     .grupo-titulo{flex-direction:column;gap:2px}
