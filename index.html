@@ -398,11 +398,13 @@ a.card:hover .vm{color:#fff;gap:12px}
 .pfh::after{content:"";flex:1;height:1px;background:rgba(15,20,34,.12)}
 .pfh+.pf,.pfh+.pv{margin-top:16px}
 /* depoimentos */
-.dp{position:relative;margin-top:36px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+.dp{position:relative;margin-top:36px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:stretch}
 .dc{border-radius:22px;overflow:hidden;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);display:flex;flex-direction:column}
 .dc:hover{translate:0 -6px;border-color:rgba(74,134,255,.4)}
 .dc .im{position:relative;aspect-ratio:9/16;max-height:620px;background:#0B0C11}
-.dc .im.ph{aspect-ratio:540/650}
+.dc .im.ph,.dc .im.vd{aspect-ratio:540/650;max-height:none}
+.dc .im.vd video{object-position:50% 30%}
+.dc .cp{flex:1}
 .hbg .harc{position:absolute;inset:0}
 .harc em{position:absolute;left:50%;top:104%;border-radius:50%;transform:translate(-50%,-50%);border:1px solid rgba(74,134,255,.2)}
 .harc em:nth-child(1){width:min(940px,128vw);aspect-ratio:1;border-color:rgba(74,134,255,.5);box-shadow:0 0 120px rgba(37,99,235,.35),inset 0 0 120px rgba(37,99,235,.2);animation:hglow 9s ease-in-out infinite}
@@ -573,7 +575,7 @@ stroke-width: 0px;
   <h2 class="h2 rv">Quem já trabalhou comigo, <em>recomenda</em></h2>
   <div class="dp">
    <figure class="dc lift rv" style="margin:0"><div class="im ph"><img src="assets/depoimentos/nadia-craveiro.webp?v=2" alt="Depoimento de Nádia Craveiro sobre o trabalho da RLSN" width="540" height="650" loading="lazy"></div><figcaption class="cp"><b>Nádia Craveiro</b><span>Estomaterapeuta · Gestão de redes e identidade visual</span><span class="rt"><i>Nota 5,0/5</i><i>Recomenda 10/10</i></span></figcaption></figure>
-   <figure class="dc lift rv" style="margin:0"><div class="im"><video controls playsinline preload="none" poster="assets/depoimentos/depoimento-video-capa.jpg"><source src="assets/depoimentos/depoimento-video.mp4" type="video/mp4"></video></div><figcaption class="cp"><b>Depoimento em vídeo</b><span>Cliente de gestão de redes sociais</span></figcaption></figure>
+   <figure class="dc lift rv" style="margin:0"><div class="im vd"><video controls playsinline preload="none" poster="assets/depoimentos/depoimento-video-capa.jpg"><source src="assets/depoimentos/depoimento-video.mp4" type="video/mp4"></video></div><figcaption class="cp"><b>Depoimento em vídeo</b><span>Cliente de gestão de redes sociais</span></figcaption></figure>
    <figure class="dc lift rv" style="margin:0"><div class="im ph"><img src="assets/depoimentos/neto-lima.webp?v=2" alt="Depoimento de Neto Lima, do Grupo JLS, sobre o trabalho da RLSN" width="540" height="650" loading="lazy"></div><figcaption class="cp"><b>Neto Lima</b><span>Grupo JLS · Design avulso</span><span class="rt"><i>Nota 5,0/5</i><i>Recomenda 10/10</i></span></figcaption></figure>
   </div>
   <p class="swipe">Arraste para o lado para ver os outros depoimentos.</p>
