@@ -419,6 +419,21 @@ a.card:hover .vm{color:#fff;gap:12px}
 @keyframes hglow{0%,100%{box-shadow:0 0 120px rgba(37,99,235,.35),inset 0 0 120px rgba(37,99,235,.2);border-color:rgba(74,134,255,.5)}50%{box-shadow:0 0 150px rgba(64,224,208,.22),inset 0 0 130px rgba(74,134,255,.24);border-color:rgba(169,195,255,.55)}}
 @media(max-width:700px){.harc em,.harc u{top:100%}}
 @media(prefers-reduced-motion:reduce){.harc u{display:none}}
+/* menu fixo e menu do celular */
+.nav{position:fixed}
+.nbtn{display:none}
+@media(max-width:640px){
+ .nav{justify-content:space-between}
+ .nbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;width:42px;height:42px;border:0;border-radius:12px;background:rgba(15,20,34,.06);cursor:pointer;-webkit-tap-highlight-color:transparent}
+ .nbtn i{display:block;width:18px;height:2px;border-radius:2px;background:var(--ink);transition:transform .3s,opacity .3s}
+ .nav.open .nbtn i:nth-child(1){transform:translateY(7px) rotate(45deg)}
+ .nav.open .nbtn i:nth-child(2){opacity:0}
+ .nav.open .nbtn i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+ .nav .links{display:flex;position:absolute;top:calc(100% + 8px);left:0;right:0;margin:0;flex-direction:column;gap:2px;padding:10px;background:#fff;border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,.45);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .25s,transform .25s,visibility .25s}
+ .nav.open .links{opacity:1;visibility:visible;transform:none}
+ .nav .links a{padding:14px;font-size:14px}
+ .nav .links a.cta{margin-top:6px;text-align:center}
+}
 /* auditoria de proporção */
 .dc .cp .rt{display:flex;margin-top:12px}
 .pc img{top:37%}
@@ -516,7 +531,8 @@ stroke-width: 0px;
 <nav class="nav" aria-label="Principal">
  <a class="brand" href="#top" aria-label="RLSN, início"><img class="nlw" src="assets/rl-logo.webp" alt="" width="156" height="240"></a>
  <span class="rule" aria-hidden="true"></span>
- <div class="links"><a href="#servicos">Serviços</a><a href="#portfolio">Portfólio</a><a href="#depoimentos">Depoimentos</a><a href="#sobre">Sobre</a><a class="cta" href="#orcamento" data-orc>Orçamento</a></div>
+ <div class="links" id="nlinks"><a href="#servicos">Serviços</a><a href="#portfolio">Portfólio</a><a href="#depoimentos">Depoimentos</a><a href="#sobre">Sobre</a><a class="cta" href="#orcamento" data-orc>Orçamento</a></div>
+ <button class="nbtn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="nlinks"><i></i><i></i><i></i></button>
 </nav>
 
 <main>
@@ -528,7 +544,6 @@ stroke-width: 0px;
    <p class="yr">Estratégia que vende.</p>
    <p>Identidade visual, redes sociais, sites e vídeos para clínicas, profissionais da saúde e negócios que querem ser vistos com mais valor e atrair clientes certos.</p>
    <div class="hcta"><a class="bt" href="#orcamento" data-orc>Solicitar um orçamento</a><a class="bt gh" href="#portfolio">Ver portfólio</a></div>
-   <p class="cli"><i aria-hidden="true"></i><span>Ipu-CE e online para todo o Brasil</span></p>
   </div>
  </div>
  <div class="mp a" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 3l16 7-7 2-2 7z" fill="#4A86FF" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg><span>RLSN</span></div>
@@ -740,6 +755,16 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches&&innerWidth>=900&&!cal
   if(!mq.matches||rm.matches||!seen||hover||document.hidden||Date.now()<hold||playing())return;
   go((cur()+1)%cards.length);
  },4500);
+})();
+
+/* menu do celular */
+(()=>{
+ const nav=document.querySelector('.nav'),b=nav&&nav.querySelector('.nbtn');if(!b)return;
+ const set=o=>{nav.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Fechar menu':'Abrir menu')};
+ b.addEventListener('click',e=>{e.stopPropagation();set(!nav.classList.contains('open'))});
+ nav.querySelectorAll('.links a').forEach(a=>a.addEventListener('click',()=>set(false)));
+ document.addEventListener('click',e=>{if(!nav.contains(e.target))set(false)});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});
 })();
 
 </script>
