@@ -719,6 +719,29 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches&&innerWidth>=900&&!cal
  (function lp(){cx+=(x-cx)*.2;cy+=(y-cy)*.2;r.style.transform=`translate3d(${cx}px,${cy}px,0)`;d.style.transform=`translate3d(${x}px,${y}px,0)`;requestAnimationFrame(lp)})();
 }
 
+/* depoimentos passando sozinhos no carrossel (celular e tablet) */
+(()=>{
+ const dp=document.querySelector('.dp');if(!dp)return;
+ const mq=matchMedia('(max-width:900px)'),rm=matchMedia('(prefers-reduced-motion: reduce)');
+ const sec=dp.closest('section')||document,sw=document.querySelector('.swipe');
+ const cards=[...dp.children];if(cards.length<2)return;
+ let hold=0,hover=false,seen=false;
+ const playing=()=>[...sec.querySelectorAll('video,audio')].some(m=>!m.paused&&!m.ended);
+ const cur=()=>{let b=0,d=1e9;cards.forEach((c,i)=>{const x=Math.abs(c.offsetLeft+c.offsetWidth/2-(dp.scrollLeft+dp.clientWidth/2));if(x<d){d=x;b=i}});return b};
+ const go=i=>{const c=cards[i];dp.scrollTo({left:c.offsetLeft-(dp.clientWidth-c.offsetWidth)/2,behavior:'smooth'})};
+ const txt=()=>{if(sw)sw.textContent=(mq.matches&&!rm.matches)?'Os depoimentos passam sozinhos. Se preferir, arraste para o lado.':'Arraste para o lado para ver os outros depoimentos.'};
+ txt();mq.addEventListener&&mq.addEventListener('change',txt);rm.addEventListener&&rm.addEventListener('change',txt);
+ const stop=()=>{hold=Date.now()+8000};
+ ['pointerdown','touchstart','wheel','keydown'].forEach(e=>dp.addEventListener(e,stop,{passive:true}));
+ dp.addEventListener('mouseenter',()=>hover=true);dp.addEventListener('mouseleave',()=>hover=false);
+ sec.addEventListener('play',stop,true);
+ if('IntersectionObserver' in window)new IntersectionObserver(es=>{seen=es[0].isIntersecting},{threshold:.4}).observe(dp);else seen=true;
+ setInterval(()=>{
+  if(!mq.matches||rm.matches||!seen||hover||document.hidden||Date.now()<hold||playing())return;
+  go((cur()+1)%cards.length);
+ },4500);
+})();
+
 </script>
 </body>
 </html>
