@@ -689,7 +689,7 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches&&innerWidth>=900&&!cal
 (()=>{
  const dp=document.querySelector('.dp');if(!dp)return;
  const mq=matchMedia('(max-width:900px)'),rm=matchMedia('(prefers-reduced-motion: reduce)');
- const sec=dp.closest('section')||document,sw=document.querySelector('.swipe');
+ const sec=dp.closest('section')||document,sw=sec.querySelector('.swipe');
  const cards=[...dp.children];if(cards.length<2)return;
  let hold=0,hover=false,seen=false;
  const playing=()=>[...sec.querySelectorAll('video,audio')].some(m=>!m.paused&&!m.ended);
