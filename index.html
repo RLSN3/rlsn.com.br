@@ -419,6 +419,16 @@ a.card:hover .vm{color:#fff;gap:12px}
 @keyframes hglow{0%,100%{box-shadow:0 0 120px rgba(37,99,235,.35),inset 0 0 120px rgba(37,99,235,.2);border-color:rgba(74,134,255,.5)}50%{box-shadow:0 0 150px rgba(64,224,208,.22),inset 0 0 130px rgba(74,134,255,.24);border-color:rgba(169,195,255,.55)}}
 @media(max-width:700px){.harc em,.harc u{top:100%}}
 @media(prefers-reduced-motion:reduce){.harc u{display:none}}
+/* auditoria de proporção */
+.card h3{font-size:clamp(21px,1.2vw + 14px,28px)}
+.tg span,.tg b{font-size:10px}
+@media(max-width:700px){
+ .h2{font-size:clamp(30px,8vw,36px)}
+ .pc{height:auto;display:flex;flex-direction:column;padding-top:20px}
+ .pc img{position:relative;left:auto;top:auto;width:92%;margin:0 auto;transform:none}
+ .pc:hover img{transform:scale(1.02)}
+ .pc .lb{position:relative;left:auto;right:auto;bottom:auto;margin:14px 12px 12px}
+}
 .grain{opacity:.5;mix-blend-mode:overlay;background-image:url(assets/textura.svg?v=3);background-size:6px 3px}
 .dc .im img,.dc .im video{width:100%;height:100%;object-fit:cover;display:block}
 .dc .cp{padding:16px 18px 18px}
