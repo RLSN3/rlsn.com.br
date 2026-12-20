@@ -403,7 +403,8 @@ a.card:hover .vm{color:#fff;gap:12px}
 .dc:hover{translate:0 -6px;border-color:rgba(74,134,255,.4)}
 .dc .im{position:relative;aspect-ratio:9/16;max-height:620px;background:#0B0C11}
 .dc .im.ph,.dc .im.vd{aspect-ratio:540/650;max-height:none}
-.dc .im.vd video{object-position:50% 30%}
+.dc .im.vd{overflow:hidden;min-height:0;flex:none}
+.dc .im.vd video{position:absolute;inset:0;object-position:50% 30%}
 .dc .cp{flex:1}
 .hbg .harc{position:absolute;inset:0}
 .harc em{position:absolute;left:50%;top:104%;border-radius:50%;transform:translate(-50%,-50%);border:1px solid rgba(74,134,255,.2)}
