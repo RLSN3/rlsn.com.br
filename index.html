@@ -516,30 +516,18 @@ section[id]{scroll-margin-top:96px}
 .mp .mpd{position:relative;width:26px;height:26px;border-radius:50%;background:rgba(74,134,255,.18);display:block}
 .mp .mpd::after{content:"";position:absolute;inset:8px;border-radius:50%;background:#4A86FF;box-shadow:0 0 0 0 rgba(74,134,255,.6);animation:mpp 2.2s ease-out infinite}
 @keyframes mpp{to{box-shadow:0 0 0 10px rgba(74,134,255,0)}}
-.mp.c,.mp.d,.mp.e{flex-direction:row!important;align-items:center!important}
-.mp.c{left:9%;top:16%;animation:wa 19s ease-in-out infinite}
-.mp.d{right:6%;top:74%;animation:wb 16s ease-in-out infinite}
-.mp.e{left:40%;top:80%;animation:wb 21s ease-in-out infinite reverse}
-.mp.c .mpd{background:rgba(64,224,208,.16)}.mp.c .mpd::after{background:#40E0D0;animation-name:mpt}
-.mp.d .mpd{background:rgba(169,195,255,.16)}.mp.d .mpd::after{background:#A9C3FF;animation-name:mps}
-.mp.e .mpd{background:rgba(37,99,235,.2)}.mp.e .mpd::after{background:#2563EB}
-.mp.d span{color:#A9C3FF}
-@keyframes mpt{to{box-shadow:0 0 0 10px rgba(64,224,208,0)}}
-@keyframes mps{to{box-shadow:0 0 0 10px rgba(169,195,255,0)}}
-.mp.c .mpd::after{animation-delay:.6s}.mp.d .mpd::after{animation-delay:1.2s}.mp.e .mpd::after{animation-delay:1.8s}
-@media(max-width:900px){.mp.e{display:none}.mp.c{left:4%;top:6%;animation:wbm 12s ease-in-out infinite}.mp.d{right:3%;top:88%;animation:wam 10s ease-in-out infinite}}
-@media(max-width:640px){.mp.c,.mp.d{display:none}}
 .hbt{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .ids .sub{max-width:620px}
 .idg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:34px}
 .idc{margin:0}
-.idl{position:relative;display:grid;place-items:center;aspect-ratio:1/1;border-radius:22px;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,#1B2A55 0%,var(--ink) 62%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);color:#fff}
-.idl::after{content:"";position:absolute;inset:auto -20% -40% -20%;height:70%;background:radial-gradient(closest-side,rgba(64,224,208,.16),transparent);pointer-events:none}
-.idl svg{position:relative;z-index:1;width:56%;height:auto;max-height:56%}
-.idl.k-lg3 svg,.idl.k-lg6 svg{width:74%;max-height:74%}
-.idl.k-nadia svg{width:50%;max-height:none}
+.idl{display:grid;place-items:center;aspect-ratio:4/3;color:#fff}
+.idl svg{width:62%;height:auto;max-height:66%;filter:brightness(0);opacity:.5;transition:opacity .3s}
+.idc:hover .idl svg{opacity:.75}
+.idl.k-lg3 svg,.idl.k-lg6 svg{width:74%;max-height:86%}
+.idl.k-nadia svg{width:44%;max-height:none}
 .idl .nc .lw,.idl .nc .lt{display:none}
 .idl .nc .ls{fill:#fff}
+.idc figcaption{border-top:1px solid rgba(15,20,34,.1)}
 .idc figcaption{display:flex;flex-direction:column;gap:3px;padding:14px 4px 0}
 .idc figcaption b{font-size:17px;font-weight:500;color:var(--ink)}
 .idc figcaption span{font-size:14px;color:#5B6273}
@@ -615,9 +603,6 @@ stroke-width: 0px;
  </div>
  <div class="mp a" aria-hidden="true"><b class="mpl"><img src="assets/rl-logo.webp" alt="" width="156" height="240"></b><span>RLSN</span></div>
  <div class="mp b" aria-hidden="true"><i class="mpd"></i><span>Você</span></div>
- <div class="mp c" aria-hidden="true"><i class="mpd"></i><span>Marca que posiciona</span></div>
- <div class="mp d" aria-hidden="true"><i class="mpd"></i><span>Estratégia que vende</span></div>
- <div class="mp e" aria-hidden="true"><i class="mpd"></i><span>Design com estratégia</span></div>
  <div class="hfade" aria-hidden="true"></div>
  <a class="cue" href="#assina"><i></i><b></b>Desça para<br>ver mais</a>
 </section>
