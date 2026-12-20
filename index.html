@@ -533,6 +533,8 @@ section[id]{scroll-margin-top:96px}
 .idc figcaption span{font-size:14px;color:#5B6273}
 @media(max-width:900px){.idg{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
 @media(max-width:440px){.idg{gap:12px}.idc figcaption b{font-size:15px}.idc figcaption span{font-size:12.5px}}
+/* com janela aberta, volta o cursor normal do sistema */
+@media(pointer:fine){html.cur:has(dialog[open]),html.cur:has(dialog[open]) *{cursor:auto!important}html.cur:has(dialog[open]) a,html.cur:has(dialog[open]) button,html.cur:has(dialog[open]) label,html.cur:has(dialog[open]) select,html.cur:has(dialog[open]) summary{cursor:pointer!important}html:has(dialog[open]) #cr,html:has(dialog[open]) #cd{opacity:0!important}}
 /* etiquetas na Nomixa */
 :root{--px:var(--font)}
 .card .tag,.sh .tag,.pfh{font-size:12px;font-weight:500;letter-spacing:.08em}
