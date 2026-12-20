@@ -454,6 +454,17 @@ section[id]{scroll-margin-top:96px}
 @media(min-width:901px){.htitle .mk{left:4.98em;top:-.92em;width:1.2em}.hinfo{width:380px}}
 @media(max-width:900px){.hinfo .yr{display:block}.hcta{justify-content:center}}
 @media(prefers-reduced-motion:reduce){.mq .tr{animation:none}}
+/* vídeos em destaque e clientes ativos */
+.vds .sub{max-width:620px}
+.vds .pv{margin-top:34px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.vds .pvc .lg.vd{height:auto;aspect-ratio:4/5}
+.vds .pvc .tx b{font-size:19px}
+.btn-v{display:inline-flex;align-items:center;gap:10px;padding:14px 20px;border-radius:14px;background:var(--blue);color:#fff;font-size:15px;transition:background .35s}
+.btn-v:hover{background:#fff;color:var(--ink)}
+@media(max-width:900px){.vds .pv{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-left:calc(clamp(28px,5vw,56px)*-1);margin-right:calc(clamp(28px,5vw,56px)*-1);padding:0 clamp(28px,5vw,56px) 6px;scrollbar-width:none}.vds .pv::-webkit-scrollbar{display:none}.vds .pvc{flex:0 0 min(78%,320px);scroll-snap-align:center}}
+#depoimentos .sub{max-width:620px}
+.atv{display:inline-flex!important;align-items:center;gap:6px;width:max-content;margin:0 0 8px!important;padding:4px 9px 4px 8px;border-radius:999px;background:rgba(34,197,94,.14);color:#86EFAC!important;font-size:11.5px!important;font-weight:500;letter-spacing:.04em;text-transform:uppercase}
+.atv::before{content:"";width:6px;height:6px;border-radius:50%;background:#22C55E}
 /* etiquetas na Nomixa */
 :root{--px:var(--font)}
 .card .tag,.sh .tag,.pfh{font-size:12px;font-weight:500;letter-spacing:.08em}
@@ -467,7 +478,7 @@ section[id]{scroll-margin-top:96px}
 <nav class="nav" aria-label="Principal">
  <a class="brand" href="/" aria-label="RLSN, página inicial"><img class="nlw" src="/assets/rl-logo.webp" alt="" width="156" height="240"></a>
  <span class="rule" aria-hidden="true"></span>
- <div class="links" id="nlinks"><a href="/#servicos">Serviços</a><a href="/#portfolio">Portfólio</a><a href="/#depoimentos">Depoimentos</a><a href="/#sobre">Sobre</a><a class="cta" href="#orcamento" data-orc>Orçamento</a></div>
+ <div class="links" id="nlinks"><a href="/#servicos">Serviços</a><a href="/#portfolio">Portfólio</a><a href="/#videos">Vídeos</a><a href="/#depoimentos">Depoimentos</a><a href="/#sobre">Sobre</a><a class="cta" href="#orcamento" data-orc>Orçamento</a></div>
  <button class="nbtn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="nlinks"><i></i><i></i><i></i></button>
 </nav>
 

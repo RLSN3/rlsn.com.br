@@ -491,6 +491,17 @@ section[id]{scroll-margin-top:96px}
 @media(min-width:901px){.htitle .mk{left:4.98em;top:-.92em;width:1.2em}.hinfo{width:380px}}
 @media(max-width:900px){.hinfo .yr{display:block}.hcta{justify-content:center}}
 @media(prefers-reduced-motion:reduce){.mq .tr{animation:none}}
+/* vídeos em destaque e clientes ativos */
+.vds .sub{max-width:620px}
+.vds .pv{margin-top:34px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.vds .pvc .lg.vd{height:auto;aspect-ratio:4/5}
+.vds .pvc .tx b{font-size:19px}
+.btn-v{display:inline-flex;align-items:center;gap:10px;padding:14px 20px;border-radius:14px;background:var(--blue);color:#fff;font-size:15px;transition:background .35s}
+.btn-v:hover{background:#fff;color:var(--ink)}
+@media(max-width:900px){.vds .pv{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-left:calc(clamp(28px,5vw,56px)*-1);margin-right:calc(clamp(28px,5vw,56px)*-1);padding:0 clamp(28px,5vw,56px) 6px;scrollbar-width:none}.vds .pv::-webkit-scrollbar{display:none}.vds .pvc{flex:0 0 min(78%,320px);scroll-snap-align:center}}
+#depoimentos .sub{max-width:620px}
+.atv{display:inline-flex!important;align-items:center;gap:6px;width:max-content;margin:0 0 8px!important;padding:4px 9px 4px 8px;border-radius:999px;background:rgba(34,197,94,.14);color:#86EFAC!important;font-size:11.5px!important;font-weight:500;letter-spacing:.04em;text-transform:uppercase}
+.atv::before{content:"";width:6px;height:6px;border-radius:50%;background:#22C55E}
 /* etiquetas na Nomixa */
 :root{--px:var(--font)}
 .card .tag,.sh .tag,.pfh{font-size:12px;font-weight:500;letter-spacing:.08em}
@@ -544,7 +555,7 @@ stroke-width: 0px;
 <nav class="nav" aria-label="Principal">
  <a class="brand" href="#top" aria-label="RLSN, início"><img class="nlw" src="assets/rl-logo.webp" alt="" width="156" height="240"></a>
  <span class="rule" aria-hidden="true"></span>
- <div class="links" id="nlinks"><a href="#servicos">Serviços</a><a href="#portfolio">Portfólio</a><a href="#depoimentos">Depoimentos</a><a href="#sobre">Sobre</a><a class="cta" href="#orcamento" data-orc>Orçamento</a></div>
+ <div class="links" id="nlinks"><a href="#servicos">Serviços</a><a href="#portfolio">Portfólio</a><a href="#videos">Vídeos</a><a href="#depoimentos">Depoimentos</a><a href="#sobre">Sobre</a><a class="cta" href="#orcamento" data-orc>Orçamento</a></div>
  <button class="nbtn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="nlinks"><i></i><i></i><i></i></button>
 </nav>
 
@@ -599,28 +610,38 @@ stroke-width: 0px;
 <section class="sec" id="portfolio">
  <div class="pn l">
   <div class="hd">
-   <div><h2 class="h2 rv">Trabalhos que <em>já estão no ar</em></h2></div>
+   <div><h2 class="h2 rv">Sites que <em>já estão no ar</em></h2></div>
    <a class="btn-d rv" href="https://www.behance.net/railsonnlima" target="_blank" rel="noopener">Ver mais no Behance <span aria-hidden="true">↗</span></a>
   </div>
-  <p class="pfh rv">Sites</p>
   <div class="pf"><div class="pc rv"><img src="assets/portfolio/site-bruna-depra.webp" alt="Site Dra. Bruna Deprá no computador, tablet e celular" width="1017" height="384" loading="lazy"><span class="lb"><b>Dra. Bruna Deprá</b><span>Site para clínica de estética</span></span></div><a class="pc rv" href="https://www.nadiacraveiro.rlsn.com.br/" target="_blank" rel="noopener" aria-label="Nádia Craveiro, Site institucional (abre em nova aba)"><img src="assets/portfolio/site-nadia-craveiro.webp" alt="Site Nádia Craveiro no computador, tablet e celular" width="1017" height="384" loading="lazy"><span class="lb"><b>Nádia Craveiro</b><span>Site institucional ↗</span></span></a><a class="pc rv" href="https://draelenizamororo.rlsn.com.br/" target="_blank" rel="noopener" aria-label="Dra. Eleniza Mororó, Site para clínica (abre em nova aba)"><img src="assets/portfolio/site-eleniza-mororo.webp" alt="Site Dra. Eleniza Mororó no computador, tablet e celular" width="1017" height="384" loading="lazy"><span class="lb"><b>Dra. Eleniza Mororó</b><span>Site para clínica ↗</span></span></a><a class="pc rv" href="https://alinemoutinho.rlsn.com.br/" target="_blank" rel="noopener" aria-label="Aline Moutinho, Site para nutricionista (abre em nova aba)"><img src="assets/portfolio/site-aline-moutinho.webp" alt="Site Aline Moutinho no computador, tablet e celular" width="1017" height="384" loading="lazy"><span class="lb"><b>Aline Moutinho</b><span>Site para nutricionista ↗</span></span></a></div>
-  <p class="pfh rv">Vídeos · clientes que gravam comigo</p>
+ </div>
+</section>
+
+<section class="sec" id="videos">
+ <div class="pn d vds">
+  <span class="gl e" aria-hidden="true"></span>
+  <div class="hd">
+   <div><h2 class="h2 rv">Clientes que <em>gravam comigo</em></h2><p class="sub rv">Vídeos que eu gravo, edito e legendo para clínicas e profissionais da saúde. Toque para assistir com som.</p></div>
+   <a class="btn-v rv" href="/producao-de-video-para-clinicas/">Ver como funciona <span aria-hidden="true">→</span></a>
+  </div>
   <div class="pv"><button type="button" class="pvc lift rv pvb" data-v="bioclinic" data-n="Bioclinic" data-u="https://www.instagram.com/bioclinicipu/reels/" aria-label="Assistir ao vídeo que gravei para Bioclinic"><span class="lg vd"><video src="assets/video/bioclinic-previa.mp4" poster="assets/video/bioclinic-capa.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><em>Assistir com som</em></span><span class="tx"><span><b>Bioclinic</b><span>Assista ao vídeo que gravei</span></span><i aria-hidden="true">▶</i></span></button><button type="button" class="pvc lift rv pvb" data-v="sangela" data-n="Dra. Sângela Melo" data-u="https://www.instagram.com/drasangelamelofisio/reels/" aria-label="Assistir ao vídeo que gravei para Dra. Sângela Melo"><span class="lg vd"><video src="assets/video/sangela-previa.mp4" poster="assets/video/sangela-capa.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><em>Assistir com som</em></span><span class="tx"><span><b>Dra. Sângela Melo</b><span>Assista ao vídeo que gravei</span></span><i aria-hidden="true">▶</i></span></button><button type="button" class="pvc lift rv pvb" data-v="eleniza" data-n="Dra. Eleniza Mororó" data-u="https://www.instagram.com/draelenizamororo/reels/" aria-label="Assistir ao vídeo que gravei para Dra. Eleniza Mororó"><span class="lg vd"><video src="assets/video/eleniza-previa.mp4" poster="assets/video/eleniza-capa.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><em>Assistir com som</em></span><span class="tx"><span><b>Dra. Eleniza Mororó</b><span>Assista ao vídeo que gravei</span></span><i aria-hidden="true">▶</i></span></button></div>
+  <p class="swipe vsw">Arraste para o lado para ver os outros vídeos.</p>
  </div>
 </section>
 
 <section class="sec" id="depoimentos">
  <div class="pn d3">
-  <h2 class="h2 rv">Quem já trabalhou comigo, <em>recomenda</em></h2>
+  <h2 class="h2 rv">Quem trabalha comigo, <em>recomenda</em></h2>
+  <p class="sub rv">Todos seguem como clientes da RLSN e contam, com as próprias palavras, como é o trabalho.</p>
   <div class="dp">
-   <figure class="dc lift rv" style="margin:0"><div class="im ph"><img src="assets/depoimentos/nadia-craveiro.webp?v=2" alt="Depoimento de Nádia Craveiro sobre o trabalho da RLSN" width="540" height="650" loading="lazy"></div><figcaption class="cp"><b>Nádia Craveiro</b><span>Estomaterapeuta · Gestão de redes e identidade visual</span><span class="rt"><i>Nota 5,0/5</i><i>Recomenda 10/10</i></span></figcaption></figure>
-   <figure class="dc lift rv" style="margin:0"><div class="im vd"><video controls playsinline preload="none" poster="assets/depoimentos/depoimento-video-capa.jpg?v=2"><source src="assets/depoimentos/depoimento-video.mp4" type="video/mp4"></video></div><figcaption class="cp"><b>Dra. Sângela Melo</b><span>Fisioterapeuta e empreendedora da área da saúde · Gestão de redes sociais</span></figcaption></figure>
-   <figure class="dc lift rv" style="margin:0"><div class="im ph"><img src="assets/depoimentos/neto-lima.webp?v=2" alt="Depoimento de Neto Lima, do Grupo JLS, sobre o trabalho da RLSN" width="540" height="650" loading="lazy"></div><figcaption class="cp"><b>Neto Lima</b><span>Grupo JLS · Design avulso</span><span class="rt"><i>Nota 5,0/5</i><i>Recomenda 10/10</i></span></figcaption></figure>
+   <figure class="dc lift rv" style="margin:0"><div class="im ph"><img src="assets/depoimentos/nadia-craveiro.webp?v=2" alt="Depoimento de Nádia Craveiro sobre o trabalho da RLSN" width="540" height="650" loading="lazy"></div><figcaption class="cp"><span class="atv">Cliente ativo</span><b>Nádia Craveiro</b><span>Estomaterapeuta · Gestão de redes e identidade visual</span><span class="rt"><i>Nota 5,0/5</i><i>Recomenda 10/10</i></span></figcaption></figure>
+   <figure class="dc lift rv" style="margin:0"><div class="im vd"><video controls playsinline preload="none" poster="assets/depoimentos/depoimento-video-capa.jpg?v=2"><source src="assets/depoimentos/depoimento-video.mp4" type="video/mp4"></video></div><figcaption class="cp"><span class="atv">Cliente ativo</span><b>Dra. Sângela Melo</b><span>Fisioterapeuta e empreendedora da área da saúde · Gestão de redes sociais</span></figcaption></figure>
+   <figure class="dc lift rv" style="margin:0"><div class="im ph"><img src="assets/depoimentos/neto-lima.webp?v=2" alt="Depoimento de Neto Lima, do Grupo JLS, sobre o trabalho da RLSN" width="540" height="650" loading="lazy"></div><figcaption class="cp"><span class="atv">Cliente ativo</span><b>Neto Lima</b><span>Grupo JLS · Design avulso</span><span class="rt"><i>Nota 5,0/5</i><i>Recomenda 10/10</i></span></figcaption></figure>
   </div>
   <p class="swipe">Arraste para o lado para ver os outros depoimentos.</p>
   <div class="au">
-   <div class="ac lift rv"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><div class="tx"><b>Nádia Craveiro</b><span>Estomaterapeuta · Identidade visual</span><audio controls preload="none" src="assets/depoimentos/depoimento-audio-1.mp3"></audio></div></div>
-   <div class="ac lift rv"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><div class="tx"><b>Clínica Dra. Eleniza Mororó</b><span>Atendente que recebe os pacientes pelo WhatsApp</span><audio controls preload="none" src="assets/depoimentos/depoimento-audio-2.mp3"></audio></div></div>
+   <div class="ac lift rv"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><div class="tx"><span class="atv">Cliente ativo</span><b>Nádia Craveiro</b><span>Estomaterapeuta · Identidade visual</span><audio controls preload="none" src="assets/depoimentos/depoimento-audio-1.mp3"></audio></div></div>
+   <div class="ac lift rv"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><div class="tx"><span class="atv">Cliente ativo</span><b>Clínica Dra. Eleniza Mororó</b><span>Atendente que recebe os pacientes pelo WhatsApp</span><audio controls preload="none" src="assets/depoimentos/depoimento-audio-2.mp3"></audio></div></div>
   </div>
  </div>
 </section>
