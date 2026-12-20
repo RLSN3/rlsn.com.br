@@ -419,18 +419,14 @@ a.card:hover .vm{color:#fff;gap:12px}
 @keyframes hglow{0%,100%{box-shadow:0 0 120px rgba(37,99,235,.35),inset 0 0 120px rgba(37,99,235,.2);border-color:rgba(74,134,255,.5)}50%{box-shadow:0 0 150px rgba(64,224,208,.22),inset 0 0 130px rgba(74,134,255,.24);border-color:rgba(169,195,255,.55)}}
 @media(max-width:700px){.harc em,.harc u{top:100%}}
 @media(prefers-reduced-motion:reduce){.harc u{display:none}}
-/* botão de orçamento no menu */
-.nav .gon{flex:none;width:auto;margin:0 0 0 4px;height:42px;padding:0 58px 0 16px;justify-content:flex-start;border-radius:12px;background:var(--ink);border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
-.nav .gon .bar{top:4px;bottom:4px;right:4px;width:44px;border-radius:9px}
-.nav .gon .t{font-size:13px;font-weight:500;color:#fff}
-.nav .gon svg{right:19px;width:10px;height:12px}
-.nav .gon:hover svg{right:13px}
-.nav .gon:hover .bar,.nav .gon:focus-visible .bar{width:calc(100% - 8px)}
-@media(max-width:900px){.nav .rule{display:none}.nav{gap:12px}.nav .links a{padding:8px 7px}}
-@media(max-width:760px) and (min-width:641px){.nav .gon .um{display:none}}
-@media(max-width:640px){.nav .gon{margin-left:auto;height:40px;padding:0 56px 0 14px}.nav .gon .bar{width:38px}.nav .gon svg{right:16px}}
-@media(max-width:440px){.nav .gon .um{display:none}}
-@media(max-width:360px){.nav .gon{padding:0 50px 0 12px}.nav .gon .t{font-size:12px}}
+/* botão do hero no estilo do botão final, versão azul */
+.hcta .goh{flex:none;width:auto;margin:0;height:50px;padding:0 66px 0 20px;justify-content:flex-start;border-radius:14px;background:linear-gradient(110deg,#1D4ED8 0%,#2563EB 55%,#3B82F6 100%);border:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 10px 30px rgba(37,99,235,.35);-webkit-backdrop-filter:none;backdrop-filter:none}
+.hcta .goh .bar{top:5px;bottom:5px;right:5px;width:48px;border-radius:10px;background:#fff;box-shadow:none}
+.hcta .goh .t{font-size:15px;font-weight:500;color:#fff}
+.hcta .goh svg{right:24px;width:11px;height:13px;color:var(--blue)}
+.hcta .goh:hover .bar,.hcta .goh:focus-visible .bar{width:calc(100% - 10px)}
+.hcta .goh:hover .t,.hcta .goh:focus-visible .t{color:var(--blue)}
+.hcta .goh:hover svg{right:16px}
 /* sem etiquetas de seção */
 section[id]{scroll-margin-top:96px}
 .h2:first-child{margin-top:0}
@@ -547,8 +543,7 @@ stroke-width: 0px;
 <nav class="nav" aria-label="Principal">
  <a class="brand" href="#top" aria-label="RLSN, início"><img class="nlw" src="assets/rl-logo.webp" alt="" width="156" height="240"></a>
  <span class="rule" aria-hidden="true"></span>
- <div class="links" id="nlinks"><a href="#servicos">Serviços</a><a href="#portfolio">Portfólio</a><a href="#depoimentos">Depoimentos</a><a href="#sobre">Sobre</a></div>
- <a class="go gon" href="#orcamento" data-orc><span class="bar" aria-hidden="true"></span><span class="t">Solicitar<span class="um"> um</span> orçamento</span><svg viewBox="0 0 10 12" aria-hidden="true" shape-rendering="crispEdges"><g fill="currentColor"><rect x="1" y="0" width="2" height="2"/><rect x="3" y="2" width="2" height="2"/><rect x="5" y="4" width="2" height="2"/><rect x="7" y="5" width="2" height="2"/><rect x="5" y="6" width="2" height="2"/><rect x="3" y="8" width="2" height="2"/><rect x="1" y="10" width="2" height="2"/><rect x="1" y="2" width="2" height="8" opacity=".55"/><rect x="3" y="4" width="2" height="4" opacity=".55"/></g></svg></a>
+ <div class="links" id="nlinks"><a href="#servicos">Serviços</a><a href="#portfolio">Portfólio</a><a href="#depoimentos">Depoimentos</a><a href="#sobre">Sobre</a><a class="cta" href="#orcamento" data-orc>Orçamento</a></div>
  <button class="nbtn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="nlinks"><i></i><i></i><i></i></button>
 </nav>
 
@@ -560,7 +555,7 @@ stroke-width: 0px;
   <div class="hinfo">
    <p class="yr">Estratégia que vende.</p>
    <p>Identidade visual, redes sociais, sites e vídeos para clínicas, profissionais da saúde e negócios que querem ser vistos com mais valor e atrair clientes certos.</p>
-   <div class="hcta"><a class="bt" href="#orcamento" data-orc>Solicitar um orçamento</a><a class="bt gh" href="#portfolio">Ver portfólio</a></div>
+   <div class="hcta"><a class="go goh" href="#orcamento" data-orc><span class="bar" aria-hidden="true"></span><span class="t">Solicitar um orçamento</span><svg viewBox="0 0 10 12" aria-hidden="true" shape-rendering="crispEdges"><g fill="currentColor"><rect x="1" y="0" width="2" height="2"/><rect x="3" y="2" width="2" height="2"/><rect x="5" y="4" width="2" height="2"/><rect x="7" y="5" width="2" height="2"/><rect x="5" y="6" width="2" height="2"/><rect x="3" y="8" width="2" height="2"/><rect x="1" y="10" width="2" height="2"/><rect x="1" y="2" width="2" height="8" opacity=".55"/><rect x="3" y="4" width="2" height="4" opacity=".55"/></g></svg></a><a class="bt gh" href="#portfolio">Ver portfólio</a></div>
   </div>
  </div>
  <div class="mp a" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 3l16 7-7 2-2 7z" fill="#4A86FF" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg><span>RLSN</span></div>
