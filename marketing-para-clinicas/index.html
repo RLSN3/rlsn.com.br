@@ -498,6 +498,22 @@ section[id]{scroll-margin-top:96px}
 @media(max-width:440px){.idg{gap:12px}.idc figcaption b{font-size:15px}.idc figcaption span{font-size:12.5px}}
 /* com janela aberta, volta o cursor normal do sistema */
 @media(pointer:fine){html.cur:has(dialog[open]),html.cur:has(dialog[open]) *{cursor:auto!important}html.cur:has(dialog[open]) a,html.cur:has(dialog[open]) button,html.cur:has(dialog[open]) label,html.cur:has(dialog[open]) select,html.cur:has(dialog[open]) summary{cursor:pointer!important}html:has(dialog[open]) #cr,html:has(dialog[open]) #cd{opacity:0!important}}
+/* portfólio com abas */
+.pft .tabs{display:inline-flex;gap:6px;margin-top:26px;padding:6px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px rgba(15,20,34,.08)}
+.pft .tabs button{appearance:none;border:0;margin:0;font:inherit;font-size:15px;font-weight:500;padding:11px 22px;border-radius:999px;background:transparent;color:#5B6273;cursor:pointer;transition:background .3s,color .3s}
+.pft .tabs button:hover{color:var(--ink)}
+.pft .tabs button[aria-selected="true"]{background:var(--ink);color:#fff}
+.pft .tabs button:focus-visible,.pft .tp:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.pft .tp{margin-top:30px}
+.pft .tp[hidden]{display:none}
+.pft .tp.on{animation:tpin .45s var(--ease)}
+@keyframes tpin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.pft .tp .hd{align-items:center}
+.pft .tp .sub{margin:0;max-width:560px}
+.pft .tp .pf,.pft .tp .idg{margin-top:28px}
+.pft .vds .pv{margin-top:28px}
+@media(max-width:640px){.pft .tabs{display:flex;width:100%}.pft .tabs button{flex:1;padding:11px 8px;font-size:14px}}
+.mq svg{opacity:.4}.mq svg:hover{opacity:.75}
 /* etiquetas na Nomixa */
 :root{--px:var(--font)}
 .card .tag,.sh .tag,.pfh{font-size:12px;font-weight:500;letter-spacing:.08em}
@@ -511,7 +527,7 @@ section[id]{scroll-margin-top:96px}
 <nav class="nav" aria-label="Principal">
  <a class="brand" href="/" aria-label="RLSN, página inicial"><img class="nlw" src="/assets/rl-logo.webp" alt="" width="156" height="240"></a>
  <span class="rule" aria-hidden="true"></span>
- <div class="links" id="nlinks"><a href="/#servicos">Serviços</a><a href="/#portfolio">Portfólio</a><a href="/#videos">Vídeos</a><a href="/#identidades">Identidades</a><a href="/#depoimentos">Depoimentos</a><a href="/#sobre">Sobre</a><a class="cta" href="#orcamento" data-orc>Orçamento</a></div>
+ <div class="links" id="nlinks"><a href="/#servicos">Serviços</a><a href="/#portfolio">Portfólio</a><a href="/#depoimentos">Depoimentos</a><a href="/#sobre">Sobre</a><a class="cta" href="#orcamento" data-orc>Solicitar orçamento</a></div>
  <button class="nbtn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="nlinks"><i></i><i></i><i></i></button>
 </nav>
 
@@ -700,6 +716,14 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches&&innerWidth>=900&&!cal
  nav.querySelectorAll('.links a,.gon').forEach(a=>a.addEventListener('click',()=>set(false)));
  document.addEventListener('click',e=>{if(!nav.contains(e.target))set(false)});
  document.addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});
+})();
+
+/* abas do portfólio */
+(()=>{const tl=$('.pft [role=tablist]');if(!tl)return;const tabs=[...tl.querySelectorAll('[role=tab]')];
+ const pick=(t,focus)=>{tabs.forEach(b=>{const on=b===t,p=document.getElementById(b.getAttribute('aria-controls'));b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;if(!p)return;if(on){p.hidden=false;p.classList.remove('on');void p.offsetWidth;p.classList.add('on');p.querySelectorAll('.rv').forEach(r=>r.classList.add('in'))}else{p.hidden=true;p.querySelectorAll('video').forEach(v=>{try{v.pause()}catch(e){}})}});if(focus)t.focus()};
+ tabs.forEach((b,i)=>{b.addEventListener('click',()=>pick(b));b.addEventListener('keydown',e=>{let k=null;if(e.key==='ArrowRight')k=(i+1)%tabs.length;else if(e.key==='ArrowLeft')k=(i-1+tabs.length)%tabs.length;else if(e.key==='Home')k=0;else if(e.key==='End')k=tabs.length-1;if(k===null)return;e.preventDefault();pick(tabs[k],true)})});
+ const fromHash=()=>{const id=location.hash.slice(1),t=tabs.find(b=>b.getAttribute('aria-controls')===id);if(!t)return;pick(t);const sec=$('#portfolio');if(sec)setTimeout(()=>sec.scrollIntoView({behavior:'smooth',block:'start'}),60)};
+ fromHash();addEventListener('hashchange',fromHash);
 })();
 
 </script>
