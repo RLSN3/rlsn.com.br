@@ -463,8 +463,6 @@ section[id]{scroll-margin-top:96px}
 .btn-v:hover{background:#fff;color:var(--ink)}
 @media(max-width:900px){.vds .pv{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-left:calc(clamp(28px,5vw,56px)*-1);margin-right:calc(clamp(28px,5vw,56px)*-1);padding:0 clamp(28px,5vw,56px) 6px;scrollbar-width:none}.vds .pv::-webkit-scrollbar{display:none}.vds .pvc{flex:0 0 min(78%,320px);scroll-snap-align:center}}
 #depoimentos .sub{max-width:620px}
-.atv{display:inline-flex!important;align-items:center;gap:6px;width:max-content;margin:0 0 8px!important;padding:4px 9px 4px 8px;border-radius:999px;background:rgba(34,197,94,.14);color:#86EFAC!important;font-size:11.5px!important;font-weight:500;letter-spacing:.04em;text-transform:uppercase}
-.atv::before{content:"";width:6px;height:6px;border-radius:50%;background:#22C55E}
 /* cards de serviço: orçamento em destaque */
 .card .q{background:transparent!important;border:1px solid rgba(255,255,255,.16);color:#C9CEDA!important;font-weight:400!important}
 .cacts{margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding-top:6px}
@@ -494,6 +492,21 @@ section[id]{scroll-margin-top:96px}
 .mp.c .mpd::after{animation-delay:.6s}.mp.d .mpd::after{animation-delay:1.2s}.mp.e .mpd::after{animation-delay:1.8s}
 @media(max-width:900px){.mp.e{display:none}.mp.c{left:4%;top:6%;animation:wbm 12s ease-in-out infinite}.mp.d{right:3%;top:88%;animation:wam 10s ease-in-out infinite}}
 @media(max-width:640px){.mp.c,.mp.d{display:none}}
+.hbt{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.ids .sub{max-width:620px}
+.idg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:34px}
+.idc{margin:0}
+.idl{position:relative;display:grid;place-items:center;aspect-ratio:1/1;border-radius:22px;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,#1B2A55 0%,var(--ink) 62%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.idl::after{content:"";position:absolute;inset:auto -20% -40% -20%;height:70%;background:radial-gradient(closest-side,rgba(64,224,208,.16),transparent);pointer-events:none}
+.idl svg{position:relative;z-index:1;width:56%;height:auto;max-height:56%}
+.idl.k-lg3 svg,.idl.k-lg6 svg{width:74%;max-height:74%}
+.idl.k-nadia svg{width:82%;max-height:none}
+.idl .nc .ls,.idl .nc .lw,.idl .nc .lt{fill:#fff}
+.idc figcaption{display:flex;flex-direction:column;gap:3px;padding:14px 4px 0}
+.idc figcaption b{font-size:17px;font-weight:500;color:var(--ink)}
+.idc figcaption span{font-size:14px;color:#5B6273}
+@media(max-width:900px){.idg{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
+@media(max-width:440px){.idg{gap:12px}.idc figcaption b{font-size:15px}.idc figcaption span{font-size:12.5px}}
 /* etiquetas na Nomixa */
 :root{--px:var(--font)}
 .card .tag,.sh .tag,.pfh{font-size:12px;font-weight:500;letter-spacing:.08em}
@@ -507,7 +520,7 @@ section[id]{scroll-margin-top:96px}
 <nav class="nav" aria-label="Principal">
  <a class="brand" href="/" aria-label="RLSN, página inicial"><img class="nlw" src="/assets/rl-logo.webp" alt="" width="156" height="240"></a>
  <span class="rule" aria-hidden="true"></span>
- <div class="links" id="nlinks"><a href="/#servicos">Serviços</a><a href="/#portfolio">Portfólio</a><a href="/#videos">Vídeos</a><a href="/#depoimentos">Depoimentos</a><a href="/#sobre">Sobre</a><a class="cta" href="#orcamento" data-orc>Orçamento</a></div>
+ <div class="links" id="nlinks"><a href="/#servicos">Serviços</a><a href="/#portfolio">Portfólio</a><a href="/#videos">Vídeos</a><a href="/#identidades">Identidades</a><a href="/#depoimentos">Depoimentos</a><a href="/#sobre">Sobre</a><a class="cta" href="#orcamento" data-orc>Orçamento</a></div>
  <button class="nbtn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="nlinks"><i></i><i></i><i></i></button>
 </nav>
 
