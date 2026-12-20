@@ -503,7 +503,8 @@ section[id]{scroll-margin-top:96px}
 .pft .tabs button{appearance:none;border:0;margin:0;font:inherit;font-size:15px;font-weight:500;padding:11px 22px;border-radius:999px;background:transparent;color:#5B6273;cursor:pointer;transition:background .3s,color .3s}
 .pft .tabs button:hover{color:var(--ink)}
 .pft .tabs button[aria-selected="true"]{background:var(--ink);color:#fff}
-.pft .tabs button:focus-visible,.pft .tp:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.pft .tabs button:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.pft .tp:focus{outline:none}
 .pft .tp{margin-top:30px}
 .pft .tp[hidden]{display:none}
 .pft .tp .rv{--d:0!important}
@@ -728,7 +729,7 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches&&innerWidth>=900&&!cal
 (()=>{const tl=$('.pft [role=tablist]');if(!tl)return;const tabs=[...tl.querySelectorAll('[role=tab]')];
  const pick=(t,focus)=>{tabs.forEach(b=>{const on=b===t,p=document.getElementById(b.getAttribute('aria-controls'));b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;if(!p)return;if(on){p.hidden=false;p.classList.remove('on');void p.offsetWidth;p.classList.add('on');p.querySelectorAll('.rv').forEach(r=>r.classList.add('in'))}else{p.hidden=true;p.querySelectorAll('video').forEach(v=>{try{v.pause()}catch(e){}})}});if(focus)t.focus()};
  tabs.forEach((b,i)=>{b.addEventListener('click',()=>pick(b));b.addEventListener('keydown',e=>{let k=null;if(e.key==='ArrowRight')k=(i+1)%tabs.length;else if(e.key==='ArrowLeft')k=(i-1+tabs.length)%tabs.length;else if(e.key==='Home')k=0;else if(e.key==='End')k=tabs.length-1;if(k===null)return;e.preventDefault();pick(tabs[k],true)})});
- const fromHash=()=>{const id=location.hash.slice(1),t=tabs.find(b=>b.getAttribute('aria-controls')===id);if(!t)return;pick(t);const sec=$('#portfolio');if(sec)setTimeout(()=>sec.scrollIntoView({behavior:'smooth',block:'start'}),60)};
+ const fromHash=()=>{const id=location.hash.slice(1),t=tabs.find(b=>b.getAttribute('aria-controls')===id);if(!t)return;pick(t);const sec=$('#portfolio');if(sec)setTimeout(()=>sec.scrollIntoView({behavior:'smooth',block:'start'}),350)};
  fromHash();addEventListener('hashchange',fromHash);
 })();
 
