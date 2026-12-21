@@ -560,6 +560,10 @@ section[id]{scroll-margin-top:96px}
 .htitle .mk.hot img{filter:drop-shadow(0 20px 36px rgba(37,99,235,.5)) brightness(1.08)}
 @media(min-width:901px){.htitle .mk{left:4.9em;top:-1em;width:1.34em}}
 @media(max-width:900px){.htitle .mk{width:min(45vw,180px,27vh)}}
+/* R de vidro: balanço leve para os lados */
+.htitle .mk img{animation:rsway 7s ease-in-out infinite;transform-origin:50% 60%}
+@keyframes rsway{0%,100%{transform:translateX(-7px) rotateY(-7deg)}50%{transform:translateX(7px) rotateY(7deg)}}
+@media(prefers-reduced-motion:reduce){.htitle .mk img{animation:none}}
 /* etiquetas na Nomixa */
 :root{--px:var(--font)}
 .card .tag,.sh .tag,.pfh{font-size:12px;font-weight:500;letter-spacing:.08em}
