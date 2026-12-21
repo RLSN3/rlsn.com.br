@@ -25,7 +25,7 @@
   src="https://www.facebook.com/tr?id=400332479055714&ev=PageView&noscript=1"/></noscript>
 <!-- End Meta Pixel Code -->
 <title>Identidade Visual para Clínicas e Profissionais da Saúde | RLSN</title>
-<meta name="description" content="Criação de identidade visual para clínicas, consultórios e profissionais da saúde. Uma marca clara, profissional e reconhecível. Atendimento em Ipu e online no Brasil.">
+<meta name="description" content="Identidade visual para clínicas, consultórios e profissionais da saúde: uma marca clara e reconhecível. Atendimento em Ipu e online no Brasil.">
 <meta name="robots" content="index, follow">
 <meta name="author" content="Railson Lima, RLSN">
 <link rel="canonical" href="https://rlsn.com.br/identidade-visual-para-clinicas/">
@@ -37,7 +37,7 @@
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="RLSN">
 <meta property="og:title" content="Identidade Visual para Clínicas e Profissionais da Saúde | RLSN">
-<meta property="og:description" content="Criação de identidade visual para clínicas, consultórios e profissionais da saúde. Uma marca clara, profissional e reconhecível. Atendimento em Ipu e online no Brasil.">
+<meta property="og:description" content="Identidade visual para clínicas, consultórios e profissionais da saúde: uma marca clara e reconhecível. Atendimento em Ipu e online no Brasil.">
 <meta property="og:url" content="https://rlsn.com.br/identidade-visual-para-clinicas/">
 <meta property="og:image" content="https://rlsn.com.br/assets/railson-capa.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -46,7 +46,7 @@
 <meta property="og:image:alt" content="Railson Lima, designer e estrategista digital, RLSN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Identidade Visual para Clínicas e Profissionais da Saúde | RLSN">
-<meta name="twitter:description" content="Criação de identidade visual para clínicas, consultórios e profissionais da saúde. Uma marca clara, profissional e reconhecível. Atendimento em Ipu e online no Brasil.">
+<meta name="twitter:description" content="Identidade visual para clínicas, consultórios e profissionais da saúde: uma marca clara e reconhecível. Atendimento em Ipu e online no Brasil.">
 <meta name="twitter:image" content="https://rlsn.com.br/assets/railson-capa.jpg">
 <link rel="preload" href="/assets/fontes/nomixa-500.otf" as="font" type="font/otf" crossorigin>
 <script type="application/ld+json">{
@@ -55,7 +55,7 @@
   "name": "Identidade Visual para Clínicas e Profissionais da Saúde",
   "serviceType": "Identidade Visual para Clínicas e Profissionais da Saúde",
   "url": "https://rlsn.com.br/identidade-visual-para-clinicas/",
-  "description": "Criação de identidade visual para clínicas, consultórios e profissionais da saúde. Uma marca clara, profissional e reconhecível. Atendimento em Ipu e online no Brasil.",
+  "description": "Identidade visual para clínicas, consultórios e profissionais da saúde: uma marca clara e reconhecível. Atendimento em Ipu e online no Brasil.",
   "provider": {
     "@type": "Organization",
     "name": "RLSN",
@@ -566,6 +566,10 @@ section[id]{scroll-margin-top:96px}
 .card .rbc .ic{width:38px;height:38px}
 .card .rbc .ic svg{width:14px;height:14px}
 @media(max-width:600px){.cacts{justify-content:center}.cacts .rbc{width:100%;align-self:stretch}.cacts .vm{align-self:center}}
+/* cards de serviço das páginas internas: botão sempre no pé do card */
+.spg.s4 .spi{display:flex;flex-direction:column}
+.spg.s4 .spi a.vs{margin-top:auto;align-self:flex-start}
+.spg.s4 .spi>p:not(.num):not(.lbl){margin-bottom:22px}
 /* etiquetas na Nomixa */
 :root{--px:var(--font)}
 .card .tag,.sh .tag,.pfh{font-size:12px;font-weight:500;letter-spacing:.08em}
@@ -585,7 +589,7 @@ section[id]{scroll-margin-top:96px}
 
 <main>
 <section class="hero sph" id="top">
- <video class="bgv" src="/assets/video/vidro-azul-loop.mp4" poster="/assets/video/vidro-azul-capa.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
+ <video class="bgv" data-src="/assets/video/vidro-azul-loop.mp4" poster="/assets/video/vidro-azul-capa.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
  <div class="hbg" aria-hidden="true"><i></i><i></i><i></i><b class="floor"></b><span class="harc"><em></em><em></em><em></em><em></em><u></u><u></u></span></div>
  <div class="sphin">
   <p class="yr rv">Criação de marcas para saúde</p>
@@ -789,8 +793,10 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches&&innerWidth>=900&&!cal
  const stop=()=>vs.forEach(v=>{v.removeAttribute('autoplay');try{v.pause()}catch(e){}});
  if(rm.matches){stop();return}
  rm.addEventListener&&rm.addEventListener('change',e=>{if(e.matches)stop()});
- const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(v.preload==='none')v.preload='auto';const p=v.play();p&&p.catch&&p.catch(()=>{})}else{try{v.pause()}catch(x){}}}),{rootMargin:'200px 0px'});
- vs.forEach(v=>io.observe(v));
+ const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.getAttribute('src')&&v.dataset.src){v.preload='auto';v.src=v.dataset.src}const p=v.play();p&&p.catch&&p.catch(()=>{})}else{try{v.pause()}catch(x){}}}),{rootMargin:'200px 0px'});
+ /* o vídeo só começa a baixar depois que o texto e as imagens da página carregaram */
+ const go=()=>vs.forEach(v=>io.observe(v));
+ if(document.readyState==='complete')go();else addEventListener('load',go,{once:true});
 })();
 
 </script>
