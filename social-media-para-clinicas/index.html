@@ -572,6 +572,10 @@ section[id]{scroll-margin-top:96px}
 /* hero: vídeo descido mais, para não encostar atrás do menu */
 .hero .bgv{top:clamp(110px,17vh,190px)}
 @media(max-width:900px){.hero .bgv{top:clamp(80px,11vh,120px)}}
+/* serviços: sem o quadro grande em volta, só os cards sobre o fundo */
+#servicos .pn{background:none!important;border:0!important;border-radius:0}
+#servicos .pn>.gl{display:none!important}
+@media(max-width:600px){#servicos .pn{padding-left:0;padding-right:0}}
 /* etiquetas na Nomixa */
 :root{--px:var(--font)}
 .card .tag,.sh .tag,.pfh{font-size:12px;font-weight:500;letter-spacing:.08em}
