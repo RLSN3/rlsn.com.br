@@ -41,14 +41,9 @@
         padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
       }
       .wrap { max-width: 760px; margin: 0 auto; padding: 0 22px; }
-      .hero { position: relative; overflow: hidden; background: var(--dark); color: #fff; padding: 26px 0 40px; }
-      .hero::after {
-        content: ""; position: absolute; top: 6%; right: -180px; width: 520px; height: 520px; border-radius: 50%;
-        background: radial-gradient(circle, rgba(11,132,255,.55) 0%, rgba(11,132,255,.22) 42%, rgba(11,132,255,0) 70%);
-        pointer-events: none;
-      }
+      .hero { position: relative; overflow: hidden; background: var(--dark); color: #fff; padding: 22px 0 30px; }
       .hero .wrap { position: relative; z-index: 1; }
-      .hero-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 40px; }
+      .hero-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 26px; }
       .logo { display: block; width: 68px; height: 68px; }
       .logo img { display: block; width: 100%; height: 100%; }
       .prepared { font-size: 13px; color: var(--muted-light); padding-top: 24px; text-align: right; margin: 0; }
