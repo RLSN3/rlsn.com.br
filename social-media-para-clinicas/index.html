@@ -530,7 +530,7 @@ section[id]{scroll-margin-top:96px}
 /* vídeo de vidro azul no fundo do hero e da chamada final */
 .hero,.end{isolation:isolate}
 .bgv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;pointer-events:none;mix-blend-mode:screen;opacity:.75}
-.end .bgv{opacity:.6}
+.end .bgv{opacity:.6;-webkit-mask-image:radial-gradient(ellipse 42% 45% at 50% 50%,rgba(0,0,0,.3),#000 85%);mask-image:radial-gradient(ellipse 42% 45% at 50% 50%,rgba(0,0,0,.3),#000 85%)}
 @media(max-width:900px){.hero .bgv{opacity:.55;object-position:60% 50%}.end .bgv{opacity:.5}}
 /* etiquetas na Nomixa */
 :root{--px:var(--font)}
