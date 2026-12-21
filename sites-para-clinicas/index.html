@@ -561,6 +561,9 @@ section[id]{scroll-margin-top:96px}
 .cue2 .ms i{position:absolute;left:50%;top:7px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:var(--blue2);animation:msd 1.8s ease-in-out infinite}
 @keyframes msd{0%{opacity:0;transform:translateY(-3px)}30%{opacity:1}100%{opacity:0;transform:translateY(10px)}}
 @media(prefers-reduced-motion:reduce){.cue2 .ms i{animation:none}}
+/* hero: vídeo descido mais um pouco, no mesmo tamanho, para as curvas não baterem no topo */
+.hero .bgv{top:clamp(70px,11vh,130px);bottom:auto;height:100%}
+@media(max-width:900px){.hero .bgv{top:clamp(50px,8vh,90px)}}
 /* etiquetas na Nomixa */
 :root{--px:var(--font)}
 .card .tag,.sh .tag,.pfh{font-size:12px;font-weight:500;letter-spacing:.08em}
