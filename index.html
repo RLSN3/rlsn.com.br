@@ -564,6 +564,11 @@ section[id]{scroll-margin-top:96px}
 .htitle .mk img{animation:rsway 7s ease-in-out infinite;transform-origin:50% 60%}
 @keyframes rsway{0%,100%{transform:translateX(-7px) rotateY(-7deg)}50%{transform:translateX(7px) rotateY(7deg)}}
 @media(prefers-reduced-motion:reduce){.htitle .mk img{animation:none}}
+/* vídeo de vidro azul no fundo do hero e da chamada final */
+.hero,.end{isolation:isolate}
+.bgv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;pointer-events:none;mix-blend-mode:screen;opacity:.75}
+.end .bgv{opacity:.6}
+@media(max-width:900px){.hero .bgv{opacity:.55;object-position:60% 50%}.end .bgv{opacity:.5}}
 /* etiquetas na Nomixa */
 :root{--px:var(--font)}
 .card .tag,.sh .tag,.pfh{font-size:12px;font-weight:500;letter-spacing:.08em}
@@ -623,6 +628,7 @@ stroke-width: 0px;
 
 <main>
 <section class="hero" id="top">
+ <video class="bgv" src="assets/video/vidro-azul-loop.mp4" poster="assets/video/vidro-azul-capa.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
  <div class="hbg" aria-hidden="true"><i></i><i></i><i></i><b class="floor"></b><span class="harc"><em></em><em></em><em></em><em></em><u></u><u></u></span></div>
  <div class="hwrap">
   <h1 class="htitle"><span class="t1">Design que</span><span class="t2">posiciona.</span><span class="mk" aria-hidden="true"><span class="mk-in"><img src="assets/rl-3d-vidro.webp" alt="" width="600" height="829"></span></span></h1>
@@ -729,6 +735,7 @@ stroke-width: 0px;
 </section>
 
 <section class="end" id="contato">
+ <video class="bgv" src="assets/video/vidro-azul-loop.mp4" poster="assets/video/vidro-azul-capa.jpg" autoplay muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
  <div class="arc" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
  <div class="ein">
   <div class="rv"><img class="emk" src="assets/rl-logo.webp" alt="RLSN" width="156" height="240"></div>
@@ -866,6 +873,15 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches&&innerWidth>=900&&!cal
  tabs.forEach((b,i)=>{b.addEventListener('click',()=>pick(b));b.addEventListener('keydown',e=>{let k=null;if(e.key==='ArrowRight')k=(i+1)%tabs.length;else if(e.key==='ArrowLeft')k=(i-1+tabs.length)%tabs.length;else if(e.key==='Home')k=0;else if(e.key==='End')k=tabs.length-1;if(k===null)return;e.preventDefault();pick(tabs[k],true)})});
  const fromHash=()=>{const id=location.hash.slice(1),t=tabs.find(b=>b.getAttribute('aria-controls')===id);if(!t)return;pick(t);const sec=$('#portfolio');if(sec)setTimeout(()=>sec.scrollIntoView({behavior:'smooth',block:'start'}),350)};
  fromHash();addEventListener('hashchange',fromHash);
+})();
+
+/* vídeos de fundo: param para quem prefere menos movimento; o da chamada final só carrega perto da tela */
+(()=>{const vs=$$('video.bgv');if(!vs.length)return;const rm=matchMedia('(prefers-reduced-motion: reduce)');
+ const stop=()=>vs.forEach(v=>{v.removeAttribute('autoplay');try{v.pause()}catch(e){}});
+ if(rm.matches){stop();return}
+ rm.addEventListener&&rm.addEventListener('change',e=>{if(e.matches)stop()});
+ const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(v.preload==='none')v.preload='auto';const p=v.play();p&&p.catch&&p.catch(()=>{})}else{try{v.pause()}catch(x){}}}),{rootMargin:'200px 0px'});
+ vs.forEach(v=>io.observe(v));
 })();
 
 </script>
