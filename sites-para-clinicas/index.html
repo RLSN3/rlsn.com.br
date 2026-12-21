@@ -575,6 +575,12 @@ section[id]{scroll-margin-top:96px}
 }
 /* mais diferença da Nexus: traço de vidro embaixo das palavras azuis dos títulos */
 h2 em,.d2 .h2 em,.d3 .h2 em{background-image:linear-gradient(90deg,rgba(37,99,235,0),rgba(91,155,255,.85) 20%,rgba(147,197,253,.9) 55%,rgba(37,99,235,0));background-repeat:no-repeat;background-size:100% 3px;background-position:0 96%;padding-bottom:.06em}
+/* menu uniforme: sem a risca depois do logo e sem as orelhas recortadas nas pontas */
+.nav .rule{display:none!important}
+.nav::before,.nav::after{display:none!important}
+/* hero: vídeo descido mais, para não encostar atrás do menu */
+.hero .bgv{top:clamp(110px,17vh,190px)}
+@media(max-width:900px){.hero .bgv{top:clamp(80px,11vh,120px)}}
 /* etiquetas na Nomixa */
 :root{--px:var(--font)}
 .card .tag,.sh .tag,.pfh{font-size:12px;font-weight:500;letter-spacing:.08em}
