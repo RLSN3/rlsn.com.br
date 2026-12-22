@@ -597,7 +597,7 @@ section[id]{scroll-margin-top:96px}
 
 <main>
 <section class="hero sph" id="top">
- <video class="bgv" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1" data-anim="/assets/video/vidro-azul.webp" data-anim-m="/assets/video/vidro-azul-vertical.webp"><source src="/assets/video/vidro-azul-loop-vertical.mp4" media="(max-width:900px) and (orientation:portrait)" type="video/mp4"><source src="/assets/video/vidro-azul-loop.mp4" type="video/mp4"></video>
+ <video class="bgv" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1" data-q="/assets/video/quadros/topo"><source src="/assets/video/vidro-azul-loop-vertical.mp4" media="(hover:hover) and (max-width:900px) and (orientation:portrait)" type="video/mp4"><source src="/assets/video/vidro-azul-loop.mp4" media="(hover:hover)" type="video/mp4"></video>
  <div class="hbg" aria-hidden="true"><i></i><i></i><i></i><b class="floor"></b><span class="harc"><em></em><em></em><em></em><em></em><u></u><u></u></span></div>
  <div class="sphin">
   <p class="yr rv">Sites profissionais para saúde</p>
@@ -669,7 +669,7 @@ section[id]{scroll-margin-top:96px}
 </section>
 
 <section class="end" id="contato">
- <video class="bgv" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-anim="/assets/video/vidro-azul-rodape.webp" data-anim-m="/assets/video/vidro-azul-rodape-vertical.webp"><source data-src="/assets/video/vidro-azul-rodape-vertical.mp4" media="(max-width:900px) and (orientation:portrait)" type="video/mp4"><source data-src="/assets/video/vidro-azul-rodape.mp4" type="video/mp4"></video>
+ <video class="bgv" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-q="/assets/video/quadros/rodape"><source data-src="/assets/video/vidro-azul-rodape-vertical.mp4" media="(max-width:900px) and (orientation:portrait)" type="video/mp4"><source data-src="/assets/video/vidro-azul-rodape.mp4" type="video/mp4"></video>
  <div class="arc" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
  <div class="ein">
   <div class="rv"><img class="emk" src="/assets/rl-logo.webp" alt="RLSN" width="156" height="240"></div>
@@ -812,7 +812,7 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches&&innerWidth>=900&&!cal
 (()=>{const vs=$$('video.bgv');if(!vs.length)return;const rm=matchMedia('(prefers-reduced-motion: reduce)');
  /* o movimento é lento e suave: fica ligado em todos os aparelhos, a pedido do Railson */
  const tryp=v=>{v.muted=true;const p=v.play();p&&p.catch&&p.catch(()=>{})};
- const fill=v=>{const ss=v.querySelectorAll('source[data-src]');if(!ss.length)return;ss.forEach(x=>{x.src=x.dataset.src;x.removeAttribute('data-src')});v.autoplay=true;v.preload='auto';v.load()};
+ const fill=v=>{if(matchMedia('(hover:none)').matches)return;const ss=v.querySelectorAll('source[data-src]');if(!ss.length)return;ss.forEach(x=>{x.src=x.dataset.src;x.removeAttribute('data-src')});v.autoplay=true;v.preload='auto';v.load()};
  const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;v._in=e.isIntersecting;if(e.isIntersecting){fill(v);tryp(v)}else{try{v.pause()}catch(x){}}}),{rootMargin:'300px 0px'});
  vs.forEach(v=>{io.observe(v);
   /* se o navegador parar o vídeo sozinho com ele na tela, volta a tocar */
@@ -821,14 +821,30 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches&&innerWidth>=900&&!cal
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)vs.forEach(v=>{if(v._in&&v.paused)tryp(v)})});
  /* no iPhone em modo de pouca energia o vídeo só pode tocar depois de um toque: o primeiro toque na página já faz ele andar */
  ['touchend','click','keydown'].forEach(ev=>addEventListener(ev,()=>vs.forEach(v=>{if(v._in&&v.paused)tryp(v)}),{passive:true}));
- /* se o aparelho não deixar o vídeo andar (modo de pouca energia, navegador dentro de app), troca por imagem animada, que sempre se mexe */
- const mob=matchMedia('(max-width:900px) and (orientation:portrait)');
- const swapImg=v=>{if(v._img||!v.isConnected)return;const u=mob.matches?v.dataset.animM:v.dataset.anim;if(!u)return;v._img=1;
-  const im=new Image();im.className='bgv';im.alt='';im.setAttribute('aria-hidden','true');im.decoding='async';
-  im.onload=()=>{try{v.pause()}catch(e){}v.replaceWith(im)};im.src=u};
- const watch=v=>{if(v._w||v._img)return;v._w=1;const t0=v.currentTime;setTimeout(()=>{v._w=0;if(v._in&&!document.hidden&&v.currentTime-t0<0.3)swapImg(v)},2500)};
- const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)watch(e.target)}),{threshold:0.01});
- vs.forEach(v=>io2.observe(v));
+ /* animação quadro a quadro desenhada pelo próprio site: anda em qualquer celular, mesmo quando o aparelho bloqueia vídeo */
+ const touch=matchMedia('(hover:none)').matches;
+ const frames=v=>{if(v._cv||!v.isConnected||!v.dataset.q)return;v._cv=1;
+  const tall=matchMedia('(orientation:portrait)').matches&&innerWidth<=900,fw=tall?360:640,fh=tall?640:360,N=96,per=48,cols=6,fps=12;
+  const base=v.dataset.q+(tall?'-v-':'-h-'),sh=[new Image(),new Image()];
+  const cv=document.createElement('canvas');cv.className='bgv';cv.setAttribute('aria-hidden','true');const cx=cv.getContext('2d');
+  let W=0,H=0,last=-1,on=true,started=false;
+  const size=()=>{const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=cv.width=Math.max(1,Math.round(r.width*d));H=cv.height=Math.max(1,Math.round(r.height*d));last=-1};
+  const draw=i=>{const img=sh[i<per?0:1];if(!img.complete||!img.naturalWidth)return false;const k=i%per,sx=(k%cols)*fw,sy=Math.floor(k/cols)*fh;
+   const sc=Math.max(W/fw,H/fh),dw=fw*sc,dh=fh*sc,px=(!tall&&innerWidth<=900)?.6:.5;cx.clearRect(0,0,W,H);cx.drawImage(img,sx,sy,fw,fh,(W-dw)*px,0,dw,dh);return true};
+  const loop=t=>{if(on){const i=Math.floor(t*fps/1000)%N;if(i!==last&&draw(i))last=i}requestAnimationFrame(loop)};
+  sh[0].onload=()=>{if(started)return;started=true;try{v.pause()}catch(e){}v.replaceWith(cv);size();addEventListener('resize',size);
+   new IntersectionObserver(es=>{on=es[0].isIntersecting},{rootMargin:'100px 0px'}).observe(cv);requestAnimationFrame(loop)};
+  sh[0].src=base+'1.jpg';sh[1].src=base+'2.jpg'};
+ if(touch){
+  /* celular e tablet: usa sempre a animação quadro a quadro (o rodapé só carrega perto da tela) */
+  const io3=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io3.unobserve(e.target);frames(e.target)}}),{rootMargin:'400px 0px'});
+  vs.forEach(v=>io3.observe(v));
+ }else{
+  /* computador: usa o vídeo; se ele não andar em 2,5 s na tela, troca pela animação quadro a quadro */
+  const watch=v=>{if(v._w||v._cv)return;v._w=1;const t0=v.currentTime;setTimeout(()=>{v._w=0;if(v._in&&!document.hidden&&v.currentTime-t0<0.3)frames(v)},2500)};
+  const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)watch(e.target)}),{threshold:0.01});
+  vs.forEach(v=>io2.observe(v));
+ }
 })();
 
 </script>
