@@ -808,17 +808,22 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches&&innerWidth>=900&&!cal
  /* animação quadro a quadro desenhada pelo próprio site: anda em qualquer celular, mesmo quando o aparelho bloqueia vídeo */
  const touch=matchMedia('(hover:none)').matches;
  const frames=v=>{if(v._cv||!v.isConnected||!v.dataset.q)return;v._cv=1;
-  const tall=matchMedia('(orientation:portrait)').matches&&innerWidth<=900,fw=tall?360:640,fh=tall?640:360,N=96,per=48,cols=6,fps=12;
+  const tall=matchMedia('(orientation:portrait)').matches&&innerWidth<=900,fw=tall?270:480,fh=tall?480:270,N=96,per=48,cols=6,fps=12;
   const base=v.dataset.q+(tall?'-v-':'-h-'),sh=[new Image(),new Image()];
   const cv=document.createElement('canvas');cv.className='bgv';cv.setAttribute('aria-hidden','true');const cx=cv.getContext('2d');
-  let W=0,H=0,last=-1,on=true,started=false;
+  let W=0,H=0,last=-1,started=false,tick=0;
   const size=()=>{const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=cv.width=Math.max(1,Math.round(r.width*d));H=cv.height=Math.max(1,Math.round(r.height*d));last=-1};
   const draw=i=>{const img=sh[i<per?0:1];if(!img.complete||!img.naturalWidth)return false;const k=i%per,sx=(k%cols)*fw,sy=Math.floor(k/cols)*fh;
    const sc=Math.max(W/fw,H/fh),dw=fw*sc,dh=fh*sc,px=(!tall&&innerWidth<=900)?.6:.5;cx.clearRect(0,0,W,H);cx.drawImage(img,sx,sy,fw,fh,(W-dw)*px,0,dw,dh);return true};
-  const loop=t=>{if(on){const i=Math.floor(t*fps/1000)%N;if(i!==last&&draw(i))last=i}requestAnimationFrame(loop)};
+  const vis=()=>{const r=cv.getBoundingClientRect();return r.bottom>-100&&r.top<innerHeight+100};
+  const step=()=>{if(document.hidden||!vis())return;const i=Math.floor(Date.now()*fps/1000)%N;if(i!==last&&draw(i))last=i;tick=Date.now()};
+  const loop=()=>{step();requestAnimationFrame(loop)};
   sh[0].onload=()=>{if(started)return;started=true;try{v.pause()}catch(e){}v.replaceWith(cv);size();addEventListener('resize',size);
-   new IntersectionObserver(es=>{on=es[0].isIntersecting},{rootMargin:'100px 0px'}).observe(cv);requestAnimationFrame(loop)};
-  sh[0].src=base+'1.jpg';sh[1].src=base+'2.jpg'};
+   requestAnimationFrame(loop);
+   /* se o navegador segurar a animação, um relógio de reserva continua desenhando */
+   setInterval(()=>{if(Date.now()-tick>250)step()},1000/fps);
+   addEventListener('pageshow',()=>{size();step()});document.addEventListener('visibilitychange',()=>{if(!document.hidden){last=-1;step()}})};
+  sh[0].src=base+'1.jpg?2';sh[1].src=base+'2.jpg?2'};
  if(touch){
   /* celular e tablet: usa sempre a animação quadro a quadro (o rodapé só carrega perto da tela) */
   const io3=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io3.unobserve(e.target);frames(e.target)}}),{rootMargin:'400px 0px'});
