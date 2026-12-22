@@ -981,7 +981,8 @@ out.textContent='TESTE DO FUNDO (tire print desta tela)\n'+
 'toque: '+q('(hover:none)')+' | reduzir movimento: '+q('(prefers-reduced-motion: reduce)')+'\n'+
 'quadros 1: '+t1+' | quadros 2: '+t2+'\n'+
 'desenho: '+dr+'\n'+
-'animacao desenhada: '+cs.length+' | videos: '+(vi.join(', ')||'nenhum')+'\n'+
+'fundos: '+(vi.join(' / ')||'nenhum')+'\n'+
+'endereco: '+location.host+'\n'+
 'ritmo da tela: '+fps+' por segundo\n'+
 'erros: '+(window.__err.length?window.__err.slice(-4).join(' | '):'nenhum');}
 show();setInterval(show,1000);})();
