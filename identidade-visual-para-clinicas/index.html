@@ -839,6 +839,10 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches&&innerWidth>=900&&!cal
   const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)watch(e.target)}),{threshold:0.01});
   vs.forEach(v=>io2.observe(v));
  }
+ /* sempre em loop: se o vídeo acabar ou parar sozinho na tela, recomeça; se não voltar, a animação quadro a quadro assume */
+ vs.forEach(v=>{v.loop=true;v.addEventListener('ended',()=>{try{v.currentTime=0}catch(e){}tryp(v)})});
+ const seen=new Map();
+ setInterval(()=>{if(document.hidden)return;vs.forEach(v=>{if(v._cv||!v.isConnected||!v._in){seen.delete(v);return}const t=v.currentTime,p=seen.get(v);seen.set(v,t);if(p!==undefined&&Math.abs(t-p)<0.05){tryp(v);if(p===t&&v._stuck)frames(v);v._stuck=1}else v._stuck=0})},2000);
 })();
 
 </script>
