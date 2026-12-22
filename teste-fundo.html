@@ -973,7 +973,7 @@ var a=new Image();a.onload=function(){t1='ok '+a.naturalWidth+'x'+a.naturalHeigh
 var b=new Image();b.onload=function(){t2='ok'};b.onerror=function(){t2='FALHOU'};b.src=base+'2.jpg?d='+Date.now();
 var r0=0,t0=Date.now();
 function show(){var dt=(Date.now()-t0)/1000,fps=Math.round((raf-r0)/Math.max(dt,.1));r0=raf;t0=Date.now();
-var vs=document.querySelectorAll('video.bgv'),cs=document.querySelectorAll('canvas.bgv'),vi=[];for(var i=0;i<vs.length;i++)vi.push((vs[i].paused?'parado':'tocando')+' '+vs[i].currentTime.toFixed(1)+'s');
+var vs=document.querySelectorAll('video.bgv'),cs=document.querySelectorAll('canvas.bgv'),vi=[],els=document.querySelectorAll('.bgv');for(var i=0;i<els.length;i++){var e=els[i],w=e.closest('.hero')?'topo':(e.closest('.end')?'rodape':'outro');if(e.tagName==='VIDEO'){vi.push(w+': video '+(e.paused?'parado':'tocando')+' '+e.currentTime.toFixed(1)+'s')}else{var st='?';try{var x=e.getContext('2d'),d=x.getImageData(Math.floor(e.width/2),Math.floor(e.height/3),1,1).data,k=d[0]+','+d[1]+','+d[2]+','+d[3];st=(e._k===undefined?'lendo':(e._k===k?'IGUAL':'mudando'))+' '+e.width+'x'+e.height;e._k=k}catch(z){st='erro '+z.message}vi.push(w+': desenho '+st)}}
 var m=navigator.userAgent.match(/OS (\d+[_\d]*)/);
 out.textContent='TESTE DO FUNDO (tire print desta tela)\n'+
 'JavaScript: rodando\n'+
