@@ -553,7 +553,8 @@ section[id]{scroll-margin-top:96px}
 /* vídeo de vidro azul no fundo do hero e da chamada final */
 .hero,.end{isolation:isolate}
 .bgv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;pointer-events:none;mix-blend-mode:screen;opacity:.75}
-.end .bgv{opacity:.6;-webkit-mask-image:radial-gradient(ellipse 42% 45% at 50% 50%,rgba(0,0,0,.3),#000 85%);mask-image:radial-gradient(ellipse 42% 45% at 50% 50%,rgba(0,0,0,.3),#000 85%)}
+.end .bgv{opacity:.6;z-index:-2}
+.end::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 42% 45% at 50% 50%,rgba(8,9,12,.7),rgba(8,9,12,0) 85%)}
 @media(max-width:900px){.hero .bgv{opacity:.55;object-position:60% 50%}.end .bgv{opacity:.5}}
 /* vídeo mais suave e sem as linhas de arco, para dar leitura */
 .hbg .harc,.hbg .grid,.end .arc{display:none!important}
@@ -609,6 +610,8 @@ section[id]{scroll-margin-top:96px}
 .spg.s4 .spi{display:flex;flex-direction:column}
 .spg.s4 .spi a.vs{margin-top:auto;align-self:flex-start}
 .spg.s4 .spi>p:not(.num):not(.lbl){margin-bottom:22px}
+/* celular em pé: vídeo vertical, centralizado */
+@media(max-width:900px) and (orientation:portrait){.hero .bgv,.end .bgv{object-position:50% 0%}}
 /* etiquetas na Nomixa */
 :root{--px:var(--font)}
 .card .tag,.sh .tag,.pfh{font-size:12px;font-weight:500;letter-spacing:.08em}
@@ -668,7 +671,7 @@ stroke-width: 0px;
 
 <main>
 <section class="hero" id="top">
- <video class="bgv" data-src="assets/video/vidro-azul-loop.mp4" poster="assets/video/vidro-azul-capa.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+ <video class="bgv" data-src="assets/video/vidro-azul-loop.mp4" data-src-m="assets/video/vidro-azul-loop-vertical.mp4" data-poster-m="assets/video/vidro-azul-capa-vertical.jpg" poster="assets/video/vidro-azul-capa.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
  <div class="hbg" aria-hidden="true"><i></i><i></i><i></i><b class="floor"></b><span class="harc"><em></em><em></em><em></em><em></em><u></u><u></u></span></div>
  <div class="hwrap">
   <h1 class="htitle"><span class="t1">Design que</span> <span class="t2">posiciona.</span><span class="mk" aria-hidden="true"><span class="mk-in"><img src="assets/rl-3d-vidro.webp" alt="" width="600" height="829"></span></span></h1>
@@ -775,7 +778,7 @@ stroke-width: 0px;
 </section>
 
 <section class="end" id="contato">
- <video class="bgv" data-src="assets/video/vidro-azul-loop.mp4" poster="assets/video/vidro-azul-capa.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+ <video class="bgv" data-src="assets/video/vidro-azul-loop.mp4" data-src-m="assets/video/vidro-azul-loop-vertical.mp4" data-poster-m="assets/video/vidro-azul-capa-vertical.jpg" poster="assets/video/vidro-azul-capa.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
  <div class="arc" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
  <div class="ein">
   <div class="rv"><img class="emk" src="assets/rl-logo.webp" alt="RLSN" width="156" height="240"></div>
@@ -917,6 +920,8 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches&&innerWidth>=900&&!cal
 
 /* vídeos de fundo: param para quem prefere menos movimento; o da chamada final só carrega perto da tela */
 (()=>{const vs=$$('video.bgv');if(!vs.length)return;const rm=matchMedia('(prefers-reduced-motion: reduce)');
+ const mob=matchMedia('(max-width:900px) and (orientation:portrait)').matches;
+ if(mob)vs.forEach(v=>{if(v.dataset.posterM)v.poster=v.dataset.posterM;if(v.dataset.srcM)v.dataset.src=v.dataset.srcM});
  const stop=()=>vs.forEach(v=>{v.removeAttribute('autoplay');try{v.pause()}catch(e){}});
  if(rm.matches){stop();return}
  rm.addEventListener&&rm.addEventListener('change',e=>{if(e.matches)stop()});
