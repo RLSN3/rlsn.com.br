@@ -16,13 +16,28 @@ function aviso(status, texto) {
 const naoAchou = () => aviso(404, "Esta prévia não está mais disponível.");
 const foraDoAr = () => aviso(502, "A prévia não carregou agora. Tente de novo em alguns minutos.");
 
+// O Scan às vezes recusa vários pedidos juntos: tenta até 3 vezes antes de desistir
+async function buscar(url, opcoes) {
+  let r, erro;
+  for (let i = 0; i < 3; i++) {
+    if (i) await new Promise((ok) => setTimeout(ok, 300 * i));
+    try {
+      r = await fetch(url, opcoes);
+      erro = null;
+      if (r.ok || r.status === 404) return r;
+    } catch (e) { erro = e; }
+  }
+  if (erro) throw erro;
+  return r;
+}
+
 export async function onRequestGet({ request, params }) {
   const partes = [].concat(params.caminho || []);
   const base = new URL(request.url).origin;
   try {
     if (partes.length === 2 && partes[0] === "img") {
       if (!FOTO.test(partes[1])) return naoAchou();
-      const r = await fetch(`${ORIGEM}/img/${partes[1]}`, { redirect: "manual", cf: { cacheEverything: true, cacheTtlByStatus: { "200-299": 86400, "300-599": 0 } } });
+      const r = await buscar(`${ORIGEM}/img/${partes[1]}`, { redirect: "manual", cf: { cacheEverything: true, cacheTtlByStatus: { "200-299": 86400, "300-599": 0 } } });
       const tipo = r.headers.get("content-type") || "";
       if (r.status === 404) return naoAchou();
       if (!r.ok) return foraDoAr();
@@ -31,7 +46,7 @@ export async function onRequestGet({ request, params }) {
     }
     const id = partes[partes.length - 1] || "";
     if (partes.length > 2 || !ID.test(id) || (partes.length === 2 && !NOME.test(partes[0]))) return naoAchou();
-    const r = await fetch(`${ORIGEM}/site/${id}`, { redirect: "manual" });
+    const r = await buscar(`${ORIGEM}/site/${id}`, { redirect: "manual" });
     if (r.status === 404) return naoAchou();
     if (!r.ok || !/^text\/html/.test(r.headers.get("content-type") || "")) return foraDoAr();
     const html = (await r.text())
