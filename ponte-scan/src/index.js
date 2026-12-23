@@ -30,25 +30,10 @@ async function igual(a, b) {
   return d === 0;
 }
 
-// Primeiro pareamento: até este horário, e só se ainda não houver token, a ponte
-// adota o token enviado na primeira conexão. Guarda apenas o hash dele.
-const PAREAR_ATE = Date.parse("2026-12-23T15:45:00Z");
-async function hash(x) {
-  return [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(x)))].map((b) => b.toString(16).padStart(2, "0")).join("");
-}
-
 async function autorizado(req, env) {
+  if (!env.TOKEN || env.TOKEN.length < 20) return false;
   const m = /^cpanel\s+([^:]+):(.+)$/i.exec(req.headers.get("authorization") || "");
-  if (!m || m[1].trim() !== USUARIO) return false;
-  const token = m[2].trim();
-  if (token.length < 24) return false;
-  if (env.TOKEN) return igual(token, env.TOKEN);
-  const salvo = await env.SITES.get("token:hash");
-  if (salvo) return igual(await hash(token), salvo);
-  if (Date.now() > PAREAR_ATE) return false;
-  await env.SITES.put("token:hash", await hash(token));
-  console.log(JSON.stringify({ evento: "PAREADO" }));
-  return true;
+  return !!m && (await igual(`${m[1].trim()}:${m[2].trim()}`, `${USUARIO}:${env.TOKEN}`));
 }
 
 async function parametros(req, url) {
@@ -133,10 +118,7 @@ async function executar(env, modulo, funcao, p, arquivos) {
 }
 
 async function api(req, url, env) {
-  if (!(await autorizado(req, env))) {
-    console.log(JSON.stringify({ evento: "RECUSADO", caminho: url.pathname, temAutorizacao: req.headers.has("authorization") }));
-    return json({ status: 0, data: null, errors: ["Access denied"], messages: null }, 401);
-  }
+  if (!(await autorizado(req, env))) return json({ status: 0, data: null, errors: ["Access denied"], messages: null }, 401);
   let modulo, funcao, v2 = false;
   try {
     const { p, arquivos } = await parametros(req, url);

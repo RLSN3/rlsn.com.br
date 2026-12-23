@@ -6,5 +6,5 @@
   "preview_urls": false,
   "observability": { "enabled": true },
   "kv_namespaces": [{ "binding": "SITES" }]
-  // O token é definido pelo dono na primeira conexão; aqui fica só o hash, no KV.
+  // O segredo TOKEN é cadastrado no painel do Cloudflare, nunca aqui.
 }
