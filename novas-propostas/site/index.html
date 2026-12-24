@@ -493,6 +493,9 @@ section[id]{scroll-margin-top:96px}
 /* com janela aberta, volta o cursor normal do sistema */
 @media(pointer:fine){html.cur:has(dialog[open]),html.cur:has(dialog[open]) *{cursor:auto!important}html.cur:has(dialog[open]) a,html.cur:has(dialog[open]) button,html.cur:has(dialog[open]) label,html.cur:has(dialog[open]) select,html.cur:has(dialog[open]) summary{cursor:pointer!important}html:has(dialog[open]) #cr,html:has(dialog[open]) #cd{opacity:0!important}}
 @media(prefers-reduced-motion:reduce){.cue2 .ms i,.htitle .mk img{animation:none}}
+
+/* linha curta do que não está incluso */
+.card .no1{margin:14px 0 0;font-size:13px;line-height:1.5;color:rgba(255,255,255,.55)}.card .no1 b{color:rgba(255,255,255,.75);font-weight:600}
 </style>
 </head>
 <body>
@@ -501,7 +504,7 @@ section[id]{scroll-margin-top:96px}
 
 <nav class="nav" aria-label="Proposta">
  <a class="brand" href="#top" aria-label="RLSN, início"><img class="nlw" src="data:image/webp;base64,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" alt="" width="156" height="240"></a>
- <div class="links" id="nlinks"><a href="#escopo">Escopo</a><a class="cta" href="#investimento">Investimento</a><a href="#cronograma">Cronograma</a></div>
+ <div class="links" id="nlinks"><a href="#escopo">Pacotes</a><a class="cta" href="#investimento">Investimento</a><a href="#cronograma">Como funciona</a></div>
  <button class="nbtn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="nlinks"><i></i><i></i><i></i></button>
 </nav>
 
@@ -512,7 +515,7 @@ section[id]{scroll-margin-top:96px}
  <div class="hwrap">
   <h1 class="htitle"><span class="t1">Proposta</span><span class="t2">Comercial</span><span class="mk" aria-hidden="true"><span class="mk-in"><img src="https://rlsn.com.br/assets/rl-3d-vidro.webp" alt="" width="600" height="829"><i class="shine"></i></span></span></h1>
   <div class="hinfo">
-   <p class="yr">© 2026</p>
+   <p class="yr">Criação de sites</p>
    <p>Criamos sites e páginas de vendas unindo design e estratégia para fortalecer sua presença digital e levar o cliente até você.</p>
    <p class="cli" id="cli"><i aria-hidden="true"></i><span>Cliente: <b id="cliname">Você</b></span></p>
    <div class="cle" id="cle" hidden><label for="cleIn">Nome do cliente</label><div class="cle-r"><input id="cleIn" type="text" maxlength="60" placeholder="Digite o nome do cliente" autocomplete="off" enterkeyhint="done"><button type="button" id="cleOk">Atualizar</button></div><p class="cle-n" id="cleN">Ao tocar em Atualizar, o link com o nome é copiado. Quem abre esse link não vê este campo.</p></div>
@@ -542,7 +545,7 @@ section[id]{scroll-margin-top:96px}
 <section class="sec" id="escopo">
  <div class="pn d">
   <span class="gl e" aria-hidden="true"></span>
-  <p class="tg rv"><span>Escopo</span><b>02</b></p>
+  <p class="tg rv"><span>Pacotes</span><b>02</b></p>
   <h2 class="h2 rv">O que está incluído em cada pacote</h2>
   <div class="sc" id="sc"></div>
  </div>
@@ -675,14 +678,14 @@ const MEDIA=["data:image/webp;base64,UklGRn53AABXRUJQVlA4WAoAAAAQAAAA+AMAfwEAQUx
 {const nm=(new URLSearchParams(location.search).get('para')||CONFIG.cliente||'').trim().slice(0,60);if(nm){$('#cliname').textContent=nm;document.title='Proposta comercial · '+nm}}
 
 /* escopo */
-$('#sc').innerHTML=P.map((p,k)=>`<article class="card lift rv"><div class="top"><div><p class="tag">// 0${k+1} · ${p.t}</p><h3>${p.n}</h3></div><span class="q">${p.q}</span></div><p class="ds">${p.d}</p><ul>${p.b.map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('');
+$('#sc').innerHTML=P.map((p,k)=>`<article class="card lift rv"><div class="top"><div><p class="tag">// 0${k+1} · ${p.t}</p><h3>${p.n}</h3></div><span class="q">${p.q}</span></div><p class="ds">${p.d}</p><ul>${p.b.map(x=>`<li>${x}</li>`).join('')}</ul>${p.e.length?`<p class="no1"><b>Não inclui:</b> ${p.e.join(', ')}.</p>`:''}</article>`).join('');
 /* investimento */
 const wa=t=>'https://wa.me/'+CONFIG.phone+'?text='+encodeURIComponent(t);
 $('#list').innerHTML=P.map((p,k)=>`<button type="button" class="row" role="radio" aria-checked="false" data-sel="${k}"><span class="nm"><i aria-hidden="true"></i><span>${p.n}${p.hl?'<span class="rec">RECOMENDADO</span>':''}<small>${p.q}</small></span></span><span class="pr">${brl(p.s)}</span></button>`).join('');
 function pick(k){const p=P[k];$$('.row').forEach((r,i)=>r.setAttribute('aria-checked',i===k));
  $('#dOld').textContent=brl(p.s);$('#dInt').textContent=p.c.toLocaleString('pt-BR');$('#dLb').textContent='Custo total · '+p.n+' à vista';
  $('#pCash').textContent=brl(p.c);$('#pHalf1').textContent=$('#pHalf2').textContent=brl(p.s/2);
- $('#fin').href=wa(`Olá, Railson! Li a proposta da RLSN e quero fechar o pacote "${p.n}".`);if(window.steps)steps(k)}
+ $('#fin').href=wa(`Olá, Railson! Li a proposta da RLSN e quero fechar o pacote ${p.n}, no valor de ${brl(p.s)} (ou ${brl(p.c)} à vista no Pix).`);if(window.steps)steps(k)}
 $$('.row').forEach((r,k)=>{r.onclick=()=>pick(k);r.onkeydown=e=>{const d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();const n=(k+d+P.length)%P.length;pick(n);$$('.row')[n].focus()}}});
 pick(2);
 /* etapas, portfólio, serviços */

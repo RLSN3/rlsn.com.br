@@ -527,6 +527,11 @@ section[id]{scroll-margin-top:96px}
 /* com janela aberta, volta o cursor normal do sistema */
 @media(pointer:fine){html.cur:has(dialog[open]),html.cur:has(dialog[open]) *{cursor:auto!important}html.cur:has(dialog[open]) a,html.cur:has(dialog[open]) button,html.cur:has(dialog[open]) label,html.cur:has(dialog[open]) select,html.cur:has(dialog[open]) summary{cursor:pointer!important}html:has(dialog[open]) #cr,html:has(dialog[open]) #cd{opacity:0!important}}
 @media(prefers-reduced-motion:reduce){.cue2 .ms i,.htitle .mk img{animation:none}}
+
+/* linha curta do que não está incluso */
+.card .no1{margin:14px 0 0;font-size:13px;line-height:1.5;color:rgba(255,255,255,.55)}.card .no1 b{color:rgba(255,255,255,.75);font-weight:600}
+
+.row .nm small{white-space:normal}
 </style>
 </head>
 <body>
@@ -720,13 +725,13 @@ function adsDlg(){openDlg(`<p class="tag">// ANÚNCIOS · META ADS</p><h3 id="dl
 if($('#adsMore'))$('#adsMore').onclick=adsDlg;
 
 /* planos */
-$('#sc').innerHTML=P.map((p,k)=>`<article class="card lift rv"><div class="top"><div><p class="tag">// 0${k+1} · ${p.t}</p><h3>${p.n}</h3></div><span class="q">${p.q}</span></div><p class="ds">${p.d}</p><ul>${li(p.b)}</ul></article>`).join('');
+$('#sc').innerHTML=P.map((p,k)=>`<article class="card lift rv"><div class="top"><div><p class="tag">// 0${k+1} · ${p.t}</p><h3>${p.n}</h3></div><span class="q">${p.q}</span></div><p class="ds">${p.d}</p><ul>${li(p.b)}</ul>${p.e.length?`<p class="no1"><b>Não inclui:</b> ${p.e.join(", ")}.</p>`:""}</article>`).join('');
 $$('[data-pl]').forEach(b=>b.onclick=()=>planDlg(+b.dataset.pl));
 
 
 /* investimento */
 $('#list').innerHTML=P.map((p,k)=>`<button type="button" class="row" role="radio" aria-checked="false" data-p="${k}"><span class="nm"><i aria-hidden="true"></i><span>${p.n}${p.hl?'<span class="rec">RECOMENDADO</span>':''}<small>${p.q}</small></span></span><span class="pr">${brl(p.s)}</span></button>`).join('');
-$('#alist').innerHTML=[`<button type="button" class="row" role="radio" aria-checked="false" data-a="-1"><span class="nm"><i aria-hidden="true"></i><span>Sem anúncios por enquanto</span></span><span class="pr z">R$ 0</span></button>`].concat(A.map((a,k)=>`<button type="button" class="row" role="radio" aria-checked="false" data-a="${k}"><span class="nm"><i aria-hidden="true"></i><span>${a.n}${a.hl?'<span class="rec">RECOMENDADO</span>':''}<small>Investimento na Meta: ${a.r}</small></span></span><span class="pr">+ ${brl(a.c)}</span></button>`)).join('');
+$('#alist').innerHTML=[`<button type="button" class="row" role="radio" aria-checked="false" data-a="-1"><span class="nm"><i aria-hidden="true"></i><span>Sem anúncios por enquanto</span></span><span class="pr z">R$ 0</span></button>`].concat(A.map((a,k)=>`<button type="button" class="row" role="radio" aria-checked="false" data-a="${k}"><span class="nm"><i aria-hidden="true"></i><span>${a.n}${a.hl?'<span class="rec">RECOMENDADO</span>':''}<small>${a.b[0]} · ${a.b[3]}</small><small>Investimento na Meta: ${a.r}</small></span></span><span class="pr">+ ${brl(a.c)}</span></button>`)).join('');
 function render(){const p=P[cp],a=(!p.ads&&ca>=0)?A[ca]:null;
  $$('[data-p]').forEach((r,i)=>r.setAttribute('aria-checked',i===cp));
  $$('[data-a]').forEach(r=>r.setAttribute('aria-checked',+r.dataset.a===ca));
