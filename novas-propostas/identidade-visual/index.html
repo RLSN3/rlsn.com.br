@@ -532,6 +532,17 @@ section[id]{scroll-margin-top:96px}
 .rbe{margin-top:36px;height:64px;padding:0 9px 0 32px;font-size:17px}
 .rbe .ic{width:48px;height:48px}
 @media(max-width:600px){.rbe{width:100%;justify-content:space-between}}
+/* nome do cliente: campo só para o Railson (link com ?editar=1) */
+.cle{margin-top:22px;width:100%;max-width:400px;text-align:left}
+.cle[hidden]{display:none}
+.cle label{display:block;margin:0 0 8px 6px;font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--sky)}
+.cle-r{display:flex;align-items:center;gap:8px;padding:5px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);transition:border-color .3s}
+.cle-r:focus-within{border-color:var(--blue2)}
+.cle input{flex:1;min-width:0;height:44px;padding:0 16px;border:0;background:none;color:#fff;font:inherit;font-size:16px;outline:none}
+.cle input::placeholder{color:#7D8291}
+.cle button{flex:none;height:44px;padding:0 22px;border:0;border-radius:999px;background:linear-gradient(110deg,#1D4ED8,#2563EB 55%,#3B82F6);color:#fff;font:inherit;font-size:15px;font-weight:500;cursor:pointer}
+.cle-n{margin:8px 0 0 6px;font-size:12.5px;line-height:1.45;color:var(--mut)}
+@media(max-width:900px){.cle{margin-left:auto;margin-right:auto}}
 /* indicador de rolagem */
 .cue2{position:absolute;z-index:2;left:50%;bottom:26px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--blue2);font-size:10px;letter-spacing:.18em;text-transform:uppercase}
 .cue2 .ms{position:relative;width:22px;height:34px;border:1.5px solid rgba(74,134,255,.65);border-radius:12px}
@@ -567,7 +578,7 @@ section[id]{scroll-margin-top:96px}
    <p class="yr">© 2026</p>
    <p>Estratégia e design para transformar a essência da sua marca em uma presença profissional e memorável.</p>
    <p class="cli" id="cli"><i aria-hidden="true"></i><span>Cliente: <b id="cliname">Você</b></span></p>
-   <div class="hcta"><a class="rb rbh" href="#escopo"><span class="t">Ver os pacotes</span><span class="ic" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12L12 4M5.5 4H12v6.5"/></svg></span></a><a class="bt gh" href="#investimento">Ver investimento</a></div>
+   <div class="cle" id="cle" hidden><label for="cleIn">Nome do cliente</label><div class="cle-r"><input id="cleIn" type="text" maxlength="60" placeholder="Digite o nome do cliente" autocomplete="off" enterkeyhint="done"><button type="button" id="cleOk">Atualizar</button></div><p class="cle-n" id="cleN">Só você vê este campo. Ao tocar em Atualizar, o link com o nome é copiado.</p></div>
   </div>
  </div>
  <div class="mp a" aria-hidden="true"><b class="mpl"><img src="data:image/webp;base64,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" alt="" width="156" height="240"></b><span>RLSN</span></div>
@@ -828,6 +839,17 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches&&innerWidth>=900&&!cal
  (function lp(){cx+=(x-cx)*.2;cy+=(y-cy)*.2;r.style.transform=`translate3d(${cx}px,${cy}px,0)`;d.style.transform=`translate3d(${x}px,${y}px,0)`;requestAnimationFrame(lp)})();
 }
 
+/* nome do cliente: o campo aparece só no link com ?editar=1; Atualizar põe o nome na capa e copia o link do cliente */
+(()=>{const box=document.getElementById('cle');if(!box||!new URLSearchParams(location.search).has('editar'))return;box.hidden=false;
+ const inp=document.getElementById('cleIn'),ok=document.getElementById('cleOk'),note=document.getElementById('cleN'),nm0=document.getElementById('cliname'),base=document.title.split(' · ')[0];
+ const cur=(nm0.textContent||'').trim();inp.value=cur==='Você'?'':cur;
+ const apply=()=>{const nm=inp.value.trim().slice(0,60);nm0.textContent=nm||'Você';document.title=nm?base+' · '+nm:base;
+  const u=new URL(location.href);u.searchParams.delete('editar');nm?u.searchParams.set('para',nm):u.searchParams.delete('para');const link=u.toString();
+  const e=new URL(location.href);nm?e.searchParams.set('para',nm):e.searchParams.delete('para');history.replaceState({},'',e);
+  const say=t=>{note.textContent=t};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(link).then(()=>say('Link do cliente copiado. É só colar no WhatsApp.'),()=>say('Link do cliente: '+link));else say('Link do cliente: '+link)};
+ ok.addEventListener('click',apply);inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();apply()}});
+})();
 /* menu do celular */
 (()=>{
  const nav=document.querySelector('.nav'),b=nav&&nav.querySelector('.nbtn');if(!b)return;
