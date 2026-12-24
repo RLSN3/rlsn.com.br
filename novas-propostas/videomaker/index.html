@@ -571,6 +571,9 @@ section[id]{scroll-margin-top:96px}
 /* com janela aberta, volta o cursor normal do sistema */
 @media(pointer:fine){html.cur:has(dialog[open]),html.cur:has(dialog[open]) *{cursor:auto!important}html.cur:has(dialog[open]) a,html.cur:has(dialog[open]) button,html.cur:has(dialog[open]) label,html.cur:has(dialog[open]) select,html.cur:has(dialog[open]) summary{cursor:pointer!important}html:has(dialog[open]) #cr,html:has(dialog[open]) #cd{opacity:0!important}}
 @media(prefers-reduced-motion:reduce){.cue2 .ms i,.htitle .mk img{animation:none}}
+
+/* topo contínuo: o vídeo da capa entra em degradê, sem linha na emenda */
+.hero .bgv{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 clamp(120px,20vh,220px));mask-image:linear-gradient(to bottom,transparent 0,#000 clamp(120px,20vh,220px))}
 </style>
 </head>
 <body>
