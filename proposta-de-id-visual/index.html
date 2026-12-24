@@ -556,6 +556,9 @@ section[id]{scroll-margin-top:96px}
 /* com janela aberta, volta o cursor normal do sistema */
 @media(pointer:fine){html.cur:has(dialog[open]),html.cur:has(dialog[open]) *{cursor:auto!important}html.cur:has(dialog[open]) a,html.cur:has(dialog[open]) button,html.cur:has(dialog[open]) label,html.cur:has(dialog[open]) select,html.cur:has(dialog[open]) summary{cursor:pointer!important}html:has(dialog[open]) #cr,html:has(dialog[open]) #cd{opacity:0!important}}
 @media(prefers-reduced-motion:reduce){.cue2 .ms i,.htitle .mk img{animation:none}}
+
+/* linha curta do que não está incluso */
+.card .no1{margin:14px 0 0;font-size:13px;line-height:1.5;color:rgba(255,255,255,.55)}.card .no1 b{color:rgba(255,255,255,.75);font-weight:600}
 </style>
 </head>
 <body>
@@ -564,7 +567,7 @@ section[id]{scroll-margin-top:96px}
 
 <nav class="nav" aria-label="Proposta">
  <a class="brand" href="#top" aria-label="RLSN, início"><img class="nlw" src="data:image/webp;base64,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" alt="" width="156" height="240"></a>
- <div class="links" id="nlinks"><a href="#escopo">Pacotes</a><a class="cta" href="#investimento">Investimento</a><a href="#duvidas">Dúvidas</a></div>
+ <div class="links" id="nlinks"><a href="#escopo">Pacotes</a><a class="cta" href="#investimento">Investimento</a><a href="#cronograma">Como funciona</a></div>
  <button class="nbtn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="nlinks"><i></i><i></i><i></i></button>
 </nav>
 
@@ -629,7 +632,7 @@ section[id]{scroll-margin-top:96px}
      <div class="py lift"><div class="h"><span class="t">50% + 50% (Pix ou boleto)</span></div><div class="rs"><div><span>50% no início do projeto</span><b id="pHalf1"></b></div><div><span>50% na entrega final</span><b id="pHalf2"></b></div></div></div>
      <div class="py lift"><div class="h"><span class="t">Em etapas (Pix)</span><span class="v2"><i>entrada + 3x</i><b>sem juros</b></span></div><p class="py-n">Só no <b>Premium 360°</b>: R$ 1.400 na contratação, R$ 699 na apresentação do conceito, R$ 699 30 dias depois e R$ 699 antes dos arquivos finais.</p></div>
     </div>
-    <p class="obs"><span>OBS</span>Condições não cumulativas. Arquivos entregues após a aprovação final (no parcelado, após a quitação). Encerramento após a apresentação: cobrança de 40% do valor. Impressão e extras são orçados à parte.</p>
+    <p class="obs"><span>OBS</span>Condições não cumulativas. Arquivos entregues após a aprovação final e a quitação. Encerramento após a apresentação: cobrança de 40%. Impressão e extras à parte.</p>
    </div>
   </div>
  </div>
@@ -677,23 +680,10 @@ section[id]{scroll-margin-top:96px}
  </div>
 </section>
 
-<section class="sec" id="duvidas">
- <div class="pn l">
-  <p class="tg rv"><span>Dúvidas frequentes</span><b>07</b></p>
-  <h2 class="h2 rv">Dúvidas <em>rápidas</em></h2>
-  <div class="fq">
-   <div class="fside rv">
-    <p>As respostas mais pedidas antes de fechar.</p>
-   </div>
-   <div class="rv fqa" id="fqa"></div>
-   <a class="more rv fcta" id="faqwa" href="#" target="_blank" rel="noopener"><span>Ficou alguma dúvida? Fale comigo</span><i aria-hidden="true">↗</i></a>
-  </div>
- </div>
-</section>
 
 <section class="sec" id="mais">
  <div class="pn l">
-  <p class="tg rv"><span>Te ajudo em algo mais?</span><b>08</b></p>
+  <p class="tg rv"><span>Te ajudo em algo mais?</span><b>07</b></p>
   <h2 class="h2 rv">Além da identidade visual, também sou <em>especialista em:</em></h2>
   <ul class="sv" id="sv"></ul>
   <a class="more rv" id="morewa" href="#" target="_blank" rel="noopener"><span>Vamos potencializar seus resultados?</span><i aria-hidden="true">↗</i></a>
@@ -771,7 +761,7 @@ function planDlg(k){const p=P[k];openDlg(`<p class="tag">// 0${k+1} · ${p.t}${p
 
 /* pacotes */
 const CLK='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
-$('#sc').innerHTML=P.map((p,k)=>`<article class="card lift rv${p.hl?' hl':''}"><div class="top"><div><p class="tag">// 0${k+1} · ${p.t}${p.hl?' · RECOMENDADO':''}</p><h3>${p.n}</h3></div><span class="q">${p.q}</span></div><p class="ds">${p.d}</p><ul><li class="ih">${p.ib}</li>${li(p.i)}</ul><p class="dl">${CLK}${p.prazo}</p><button type="button" class="all" data-pl="${k}">Ver detalhes do pacote</button></article>`).join('');
+$('#sc').innerHTML=P.map((p,k)=>`<article class="card lift rv${p.hl?' hl':''}"><div class="top"><div><p class="tag">// 0${k+1} · ${p.t}${p.hl?' · RECOMENDADO':''}</p><h3>${p.n}</h3></div><span class="q">${p.q}</span></div><p class="ds">${p.d}</p><ul><li class="ih">${p.ib}</li>${li(p.i)}</ul>${p.e.length?`<p class="no1"><b>Não inclui:</b> ${p.e.join(", ")}.</p>`:""}<p class="dl">${CLK}${p.prazo}</p></article>`).join('');
 $$('[data-pl]').forEach(b=>b.onclick=()=>planDlg(+b.dataset.pl));
 
 /* investimento */
@@ -790,9 +780,9 @@ pick(2);
 
 /* portfólio, dúvidas, serviços */
 $('#pf').innerHTML=PF.map(p=>`<a class="pc id rv" href="${p.u}" target="_blank" rel="noopener" aria-label="${p.n}, ${p.k} (abre o projeto no Behance em nova aba)"><img src="${p.i}" alt="Logotipo da identidade visual de ${p.n}" width="864" height="540" loading="lazy" decoding="async"><span class="lb"><b>${p.n}</b><span>${p.k}</span></span></a>`).join('');
-$('#fqa').innerHTML=FAQ.map(q=>`<div class="qa"><button type="button" aria-expanded="false">${q[0]}<i aria-hidden="true">+</i></button><div class="an"><div><p>${q[1]}</p></div></div></div>`).join('');
+if($('#fqa'))$('#fqa').innerHTML=FAQ.map(q=>`<div class="qa"><button type="button" aria-expanded="false">${q[0]}<i aria-hidden="true">+</i></button><div class="an"><div><p>${q[1]}</p></div></div></div>`).join('');
 $$('#fqa .qa button').forEach(b=>b.onclick=()=>{const o=b.parentElement.classList.toggle('open');b.setAttribute('aria-expanded',o)});
-$('#faqwa').href=wa('Olá! Conheci a proposta de identidade visual da RLSN e gostaria de tirar algumas dúvidas antes de escolher um pacote.');
+if($('#faqwa'))$('#faqwa').href=wa('Olá! Conheci a proposta de identidade visual da RLSN e gostaria de tirar algumas dúvidas antes de escolher um pacote.');
 $('#sv').innerHTML=SV.map((s,i)=>`<li class="lift rv"><small>0${i+1}</small><b>${s}</b></li>`).join('');
 $('#morewa').href=wa('Olá, Railson! Quero saber mais sobre os outros serviços da RLSN.');
 
