@@ -973,6 +973,13 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches&&innerWidth>=900&&!cal
 
 </script>
 <style>
+/* logos das identidades com o mesmo peso visual e legendas na mesma grade */
+.idl svg,.idl.k-lg3 svg,.idl.k-lg6 svg,.idl.k-nadia svg{width:70%;height:62%;max-height:none;transform:scale(var(--ls,1))}
+.idl.k-lg6 svg{--ls:1}
+.idl.k-lg3 svg{--ls:1}
+.idl.k-lg1 svg{--ls:1}
+.idl.k-nadia svg{--ls:1}
+.idc figcaption,.idk .idf{min-height:64px;justify-content:flex-start}
 /* card de identidade com página de case */
 a.idk{display:block;color:inherit;text-decoration:none}
 .idk .idf{display:flex;flex-direction:column;gap:3px;padding:14px 4px 0;border-top:1px solid rgba(15,20,34,.1)}
